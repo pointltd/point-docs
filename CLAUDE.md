@@ -87,8 +87,9 @@ content/<lang>/
   5.cashier/                  open and close a shift, make a sale, take payment, receipts, refunds, sales history
   6.reports/                  money and reports: sales, profit, stock value, how Partha counts cost
   7.team/                     invite staff, roles and what each can do, remove someone
-  8.markets/<country>/        country guides: taxes, receipts, legal requirements
-  9.help/                     FAQ, troubleshooting, glossary, what's new, contact us
+  8.online-shop/              delivery zones, delivery options, selling online from a point
+  9.markets/<country>/        country guides: taxes, receipts, legal requirements
+  10.help/                    FAQ, troubleshooting, glossary, what's new, contact us
 ```
 
 - Section titles use the app's menu words in each language. Pages for a screen sit in the section of that screen, so
