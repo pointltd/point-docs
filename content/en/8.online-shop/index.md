@@ -5,7 +5,7 @@ navigation:
   icon: i-lucide-store
 ---
 
-Customers can order from your business online. Before that, decide where you deliver, how much it costs, how long it takes and which of your points ship the orders.
+Customers can order from your business online. Before that, decide where you deliver, how much it costs, how long it takes and which of your points ship the orders. Every online order also gets a fiscal receipt, so set up your fiscal register too.
 
 ::card-group
   ::card
@@ -33,5 +33,32 @@ Customers can order from your business online. Before that, decide where you del
   to: /en/online-shop/sell-online-from-a-point
   ---
   Let a point take online orders and let customers collect them there.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-receipt-text
+  title: Set up the fiscal register
+  to: /en/online-shop/fiscal-register
+  ---
+  Enter your registration number and login and watch that receipts go out.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-file-badge
+  title: Get a fiscal register
+  to: /en/online-shop/get-a-register
+  ---
+  What to ask the tax authority for.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-globe
+  title: The Online till and online sales in reports
+  to: /en/online-shop/online-till
+  ---
+  Where online sales appear in tills and reports.
   ::
 ::
