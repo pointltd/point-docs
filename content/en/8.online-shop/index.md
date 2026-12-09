@@ -61,4 +61,22 @@ Customers can order from your business online. Before that, decide where you del
   ---
   Where online sales appear in tills and reports.
   ::
+
+  ::card
+  ---
+  icon: i-lucide-package
+  title: Orders
+  to: /en/online-shop/orders
+  ---
+  See orders, confirm, decline or cancel them, and try test orders.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-key-round
+  title: API keys
+  to: /en/online-shop/api-keys
+  ---
+  Make keys for your website or server, test or live.
+  ::
 ::
