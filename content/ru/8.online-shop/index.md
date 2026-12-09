@@ -79,4 +79,22 @@ navigation:
   ---
   Создавайте ключи для сайта или сервера, тестовые или рабочие.
   ::
+
+  ::card
+  ---
+  icon: i-lucide-wallet
+  title: Оплата
+  to: /ru/online-shop/payment
+  ---
+  Выберите оплату при получении или перевод и укажите реквизиты.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-sliders-horizontal
+  title: Настройки заказов
+  to: /ru/online-shop/order-settings
+  ---
+  Выберите, как подтверждаются заказы, и задайте ограничения.
+  ::
 ::

@@ -79,4 +79,22 @@ Customers can order from your business online. Before that, decide where you del
   ---
   Make keys for your website or server, test or live.
   ::
+
+  ::card
+  ---
+  icon: i-lucide-wallet
+  title: Payment
+  to: /en/online-shop/payment
+  ---
+  Choose cash on delivery or transfer and enter the transfer details.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-sliders-horizontal
+  title: Order settings
+  to: /en/online-shop/order-settings
+  ---
+  Choose how orders are confirmed and set the limits.
+  ::
 ::
