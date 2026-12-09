@@ -70,4 +70,14 @@ Everything about the business itself: creating it, adding points, VAT, your prof
   ---
   Get a link by email and choose a new password when you cannot sign in.
   ::
+
+  ::card
+  ---
+  icon: i-lucide-lock
+  title: Close past days
+  to: /en/business/close-past-days
+  ---
+  Stop anyone from changing sales and documents for days that are finished.
+  ::
+
 ::
