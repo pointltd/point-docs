@@ -61,4 +61,40 @@ navigation:
   ---
   Фурӯшҳои онлайн дар кассаҳо ва ҳисоботҳо дар куҷо намоён аст.
   ::
+
+  ::card
+  ---
+  icon: i-lucide-package
+  title: Фармоишҳо
+  to: /tg/online-shop/orders
+  ---
+  Фармоишҳоро бинед, тасдиқ, рад ё бекор кунед ва фармоишҳои санҷиширо санҷед.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-key-round
+  title: Калидҳои API
+  to: /tg/online-shop/api-keys
+  ---
+  Барои сомона ё сервер калидҳои санҷишӣ ё воқеӣ созед.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-wallet
+  title: Пардохт
+  to: /tg/online-shop/payment
+  ---
+  Пардохт ҳангоми гирифтан ё интиқолро интихоб кунед ва маълумотро нависед.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-sliders-horizontal
+  title: Танзимоти фармоишҳо
+  to: /tg/online-shop/order-settings
+  ---
+  Интихоб кунед, ки фармоишҳо чӣ тавр тасдиқ мешаванд ва маҳдудиятҳоро муайян кунед.
+  ::
 ::

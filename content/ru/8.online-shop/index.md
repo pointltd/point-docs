@@ -61,4 +61,40 @@ navigation:
   ---
   Где онлайн-продажи видны в кассах и отчётах.
   ::
+
+  ::card
+  ---
+  icon: i-lucide-package
+  title: Заказы
+  to: /ru/online-shop/orders
+  ---
+  Смотрите заказы, подтверждайте, отклоняйте и отменяйте их, пробуйте тестовые заказы.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-key-round
+  title: API-ключи
+  to: /ru/online-shop/api-keys
+  ---
+  Создавайте ключи для сайта или сервера, тестовые или рабочие.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-wallet
+  title: Оплата
+  to: /ru/online-shop/payment
+  ---
+  Выберите оплату при получении или перевод и укажите реквизиты.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-sliders-horizontal
+  title: Настройки заказов
+  to: /ru/online-shop/order-settings
+  ---
+  Выберите, как подтверждаются заказы, и задайте ограничения.
+  ::
 ::
