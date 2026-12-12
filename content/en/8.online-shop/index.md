@@ -83,7 +83,7 @@ Customers can order from your business online. Before that, decide where you del
   ::card
   ---
   icon: i-lucide-wallet
-  title: Payment
+  title: Payment settings
   to: /en/online-shop/payment
   ---
   Choose cash on delivery or transfer and enter the transfer details.
@@ -96,5 +96,41 @@ Customers can order from your business online. Before that, decide where you del
   to: /en/online-shop/order-settings
   ---
   Choose how orders are confirmed and set the limits.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-clipboard-check
+  title: Work an order
+  to: /en/online-shop/work-an-order
+  ---
+  Take an order from New to ready, courier or pickup.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-printer
+  title: Print a pick list and packing slips
+  to: /en/online-shop/print-pick-list-and-slips
+  ---
+  Print what to pick and the slips for the parcels.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-package-x
+  title: Missing item or different weight
+  to: /en/online-shop/missing-item-or-weight
+  ---
+  Tell the customer and let them accept or decline.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-banknote
+  title: Payments
+  to: /en/online-shop/payments
+  ---
+  Mark transfers paid and handle a different amount.
   ::
 ::

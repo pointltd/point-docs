@@ -83,7 +83,7 @@ navigation:
   ::card
   ---
   icon: i-lucide-wallet
-  title: Пардохт
+  title: Танзимоти пардохт
   to: /tg/online-shop/payment
   ---
   Пардохт ҳангоми гирифтан ё интиқолро интихоб кунед ва маълумотро нависед.
@@ -96,5 +96,41 @@ navigation:
   to: /tg/online-shop/order-settings
   ---
   Интихоб кунед, ки фармоишҳо чӣ тавр тасдиқ мешаванд ва маҳдудиятҳоро муайян кунед.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-clipboard-check
+  title: Кор бо фармоиш
+  to: /tg/online-shop/work-an-order
+  ---
+  Фармоишро аз нав то омода, курьер ё гирифтан гузаронед.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-printer
+  title: Чопи рӯйхати ҷамъоварӣ ва варақаҳои бастабандӣ
+  to: /tg/online-shop/print-pick-list-and-slips
+  ---
+  Чоп кунед, ки чиро ҷамъ кардан лозим, ва варақаҳои бастаҳо.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-package-x
+  title: Мол нест ё вазни дигар
+  to: /tg/online-shop/missing-item-or-weight
+  ---
+  Ба харидор хабар диҳед, то қабул ё рад кунад.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-banknote
+  title: Пардохтҳо
+  to: /tg/online-shop/payments
+  ---
+  Интиқолҳоро пардохтшуда қайд кунед ва бо маблағи дигар сару кор гиред.
   ::
 ::

@@ -83,7 +83,7 @@ navigation:
   ::card
   ---
   icon: i-lucide-wallet
-  title: Оплата
+  title: Настройки оплаты
   to: /ru/online-shop/payment
   ---
   Выберите оплату при получении или перевод и укажите реквизиты.
@@ -96,5 +96,41 @@ navigation:
   to: /ru/online-shop/order-settings
   ---
   Выберите, как подтверждаются заказы, и задайте ограничения.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-clipboard-check
+  title: Работа с заказом
+  to: /ru/online-shop/work-an-order
+  ---
+  Проведите заказ от нового до готового, курьера или самовывоза.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-printer
+  title: Печать листа сборки и упаковочных листов
+  to: /ru/online-shop/print-pick-list-and-slips
+  ---
+  Распечатайте, что собирать, и листы для посылок.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-package-x
+  title: Товара нет или другой вес
+  to: /ru/online-shop/missing-item-or-weight
+  ---
+  Сообщите покупателю, и он согласится или откажется.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-banknote
+  title: Платежи
+  to: /ru/online-shop/payments
+  ---
+  Отмечайте переводы оплаченными и разбирайтесь с другой суммой.
   ::
 ::
