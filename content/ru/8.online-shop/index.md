@@ -133,4 +133,31 @@ navigation:
   ---
   Отмечайте переводы оплаченными и разбирайтесь с другой суммой.
   ::
+
+  ::card
+  ---
+  icon: i-lucide-bike
+  title: Доставка заказов курьером
+  to: /ru/online-shop/courier-deliveries
+  ---
+  Страница курьера: отметьте заказ доставленным или недоставленным.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-undo-2
+  title: Когда доставка не удалась
+  to: /ru/online-shop/failed-delivery
+  ---
+  Выберите, что делать, если доставка не получилась.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-wallet
+  title: Касса курьеров
+  to: /ru/online-shop/courier-cash
+  ---
+  Смотрите, сколько наличных должны курьеры и как их сдают.
+  ::
 ::
