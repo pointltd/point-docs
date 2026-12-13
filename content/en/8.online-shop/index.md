@@ -5,7 +5,7 @@ navigation:
   icon: i-lucide-store
 ---
 
-Customers can order from your business online. Before that, decide where you deliver, how much it costs, how long it takes and which of your points ship the orders. Every online order also gets a fiscal receipt, so set up your fiscal register too.
+Customers can order from your business online. Before that, decide where you deliver, how much it costs, how long it takes and which of your points ship the orders. Before you sell online, choose how your fiscal receipts are handled: through Partha, or outside Partha by your business itself. See [Choose how fiscal receipts are handled](/en/online-shop/fiscal-register#fiscal-choice).
 
 ::card-group
   ::card

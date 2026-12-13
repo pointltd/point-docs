@@ -21,7 +21,7 @@ You choose the country once, when you create the business: see [Create your busi
 
 ## What is not covered yet
 
-Partha does not connect to a cash register approved by the tax authority, and it does not send anything to the tax office. Read the details on the next page.
+Partha does not connect to a cash register approved by the tax authority, and it does not send anything to the tax office. A business can still sell online by choosing **Outside Partha** and registering its sales itself: see [Choose how fiscal receipts are handled](/en/online-shop/fiscal-register#fiscal-choice). Read the details on the next page.
 
 ## Next steps
 
