@@ -133,4 +133,31 @@ Customers can order from your business online. Before that, decide where you del
   ---
   Mark transfers paid and handle a different amount.
   ::
+
+  ::card
+  ---
+  icon: i-lucide-bike
+  title: Courier deliveries
+  to: /en/online-shop/courier-deliveries
+  ---
+  The courier page: mark an order delivered or failed.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-undo-2
+  title: Failed delivery
+  to: /en/online-shop/failed-delivery
+  ---
+  Choose what happens when a delivery does not work out.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-wallet
+  title: Courier cash
+  to: /en/online-shop/courier-cash
+  ---
+  See the cash couriers still owe and how it is handed in.
+  ::
 ::
