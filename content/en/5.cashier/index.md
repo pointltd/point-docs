@@ -107,4 +107,13 @@ Everything you do at the till, in the order of a working day.
   Remove a till without losing its sales, close it out, and add the same computer again as a new till.
   ::
 
+  ::card
+  ---
+  icon: i-lucide-package-search
+  title: Sell a pickup order at the till
+  to: /en/cashier/pickup-order
+  ---
+  A customer collects and pays for an online order: type the order number in Online order so the order closes by itself.
+  ::
+
 ::
