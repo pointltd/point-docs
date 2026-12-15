@@ -160,4 +160,22 @@ Customers can order from your business online. Before that, decide where you del
   ---
   See the cash couriers still owe and how it is handed in.
   ::
+
+  ::card
+  ---
+  icon: i-lucide-rotate-ccw
+  title: Refunds
+  to: /en/online-shop/refunds
+  ---
+  Pay a refund out, mark it paid and handle a failed one.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-wrench
+  title: Fix a wrong delivery step
+  to: /en/online-shop/undo-delivery
+  ---
+  Undo a delivery, reopen an order, close a pickup, waive a fee.
+  ::
 ::
