@@ -116,4 +116,12 @@ Everything you do at the till, in the order of a working day.
   A customer collects and pays for an online order: type the order number in Online order so the order closes by itself.
   ::
 
+  ::card
+  ---
+  icon: i-lucide-hand-coins
+  title: Refund an online order
+  to: /en/cashier/refund-online-order
+  ---
+  Pay a cash refund of an online order out of the drawer.
+  ::
 ::
