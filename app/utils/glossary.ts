@@ -79,6 +79,16 @@ export const glossary: Record<string, Record<GlossaryLang, string>> = {
     ru: 'Пересчёт — это когда другой человек заново считает товар, потому что первое число вызывает сомнения.',
     tg: 'Ҳисоби такрорӣ ин аст, ки шахси дигар молро аз нав ҳисоб мекунад, вақте рақами аввал шубҳанок менамояд.',
   },
+  'order-page': {
+    en: 'The order page is the page of an online order that the customer opens from an email, a link or a QR code to see where the order stands.',
+    ru: 'Страница заказа — страница онлайн-заказа, которую покупатель открывает из письма, по ссылке или QR-коду, чтобы увидеть, на каком этапе заказ.',
+    tg: 'Саҳифаи фармоиш — саҳифаи фармоиши онлайн аст, ки харидор онро аз мактуб, бо истинод ё QR-код мекушояд, то бубинад, ки фармоиш дар кадом марҳила аст.',
+  },
+  'receipt-page': {
+    en: 'The receipt page shows one receipt to the customer, with the fiscal number and a QR code once the receipt is registered.',
+    ru: 'Страница чека показывает покупателю один чек, с фискальным номером и QR-кодом, когда чек зарегистрирован.',
+    tg: 'Саҳифаи чек як чекро ба харидор нишон медиҳад, бо рақами фискалӣ ва QR-код, вақте чек ба қайд гирифта шудааст.',
+  },
 }
 
 export const glossaryLink: Record<GlossaryLang, string> = {

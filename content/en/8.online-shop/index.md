@@ -178,4 +178,22 @@ Customers can order from your business online. Before that, decide where you del
   ---
   Undo a delivery, reopen an order, close a pickup, waive a fee.
   ::
+
+  ::card
+  ---
+  icon: i-lucide-mail
+  title: Customer emails
+  to: /en/online-shop/customer-emails
+  ---
+  Which email the customer gets at each step, and how to send one again.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-link
+  title: Customer pages
+  to: /en/online-shop/customer-pages
+  ---
+  What the customer sees on the order page and the receipt page, and how to give a link.
+  ::
 ::
