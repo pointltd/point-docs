@@ -125,4 +125,13 @@ Debts belong to the whole business, not to one :term[point]{id="point"}: a custo
   ---
   A picture of each slip and what is on it.
   ::
+
+  ::card
+  ---
+  icon: i-lucide-notebook-pen
+  title: Move your notebook of debts into Partha
+  to: /en/debts/move-your-notebook
+  ---
+  Type the debts from your paper notebook in, one customer at a time.
+  ::
 ::
