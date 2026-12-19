@@ -71,4 +71,31 @@ Debts belong to the whole business, not to one :term[point]{id="point"}: a custo
   ---
   Record money a customer brings to pay their debt.
   ::
+
+  ::card
+  ---
+  icon: i-lucide-wallet
+  title: Credit and pay-outs
+  to: /en/debts/credit-and-pay-outs
+  ---
+  What the business owes a customer, and how to pay it out or close it.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-landmark
+  title: Payment by transfer
+  to: /en/debts/transfers
+  ---
+  Take payments from a bank app, see every transfer and send refunds.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-undo-2
+  title: Fix a mistake in debts
+  to: /en/debts/fix-a-mistake
+  ---
+  Reverse a repayment or pay-out, write off a debt, add an old debt.
+  ::
 ::
