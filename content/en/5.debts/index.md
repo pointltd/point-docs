@@ -98,4 +98,13 @@ Debts belong to the whole business, not to one :term[point]{id="point"}: a custo
   ---
   Reverse a repayment or pay-out, write off a debt, add an old debt.
   ::
+
+  ::card
+  ---
+  icon: i-lucide-users
+  title: Debtors at the till
+  to: /en/debts/debtors-at-the-till
+  ---
+  See who owes what at the till, take a repayment and print a slip again.
+  ::
 ::
