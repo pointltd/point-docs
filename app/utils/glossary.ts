@@ -89,6 +89,21 @@ export const glossary: Record<string, Record<GlossaryLang, string>> = {
     ru: 'Страница чека показывает покупателю один чек, с фискальным номером и QR-кодом, когда чек зарегистрирован.',
     tg: 'Саҳифаи чек як чекро ба харидор нишон медиҳад, бо рақами фискалӣ ва QR-код, вақте чек ба қайд гирифта шудааст.',
   },
+  debtor: {
+    en: 'A debtor is a customer who bought on debt and owes your business money, or who has credit with you.',
+    ru: 'Должник — покупатель, который купил в долг и должен вашему бизнесу деньги, или у которого есть переплата.',
+    tg: 'Қарздор — харидорест, ки ба қарз харидааст ва ба тиҷорати шумо пул қарздор аст, ё пардохти зиёдатӣ дорад.',
+  },
+  credit: {
+    en: 'Credit is money the business owes a customer, for example after they paid more than they owed. It pays their next debt sale by itself, or you pay it out.',
+    ru: 'Переплата — деньги, которые бизнес должен покупателю, например когда он заплатил больше, чем был должен. Она сама гасит его следующую продажу в долг, или вы её выплачиваете.',
+    tg: 'Пардохти зиёдатӣ — пулест, ки тиҷорат ба харидор қарздор аст, масалан вақте ки ӯ аз қарзаш зиёд пардохт кард. Он фурӯши навбатии қарзии ӯро худ пардохт мекунад, ё шумо онро бармегардонед.',
+  },
+  'pay-by-date': {
+    en: 'The date to pay by is the last day the customer agreed to pay a debt sale. After it, the debt is past the date.',
+    ru: 'Срок оплаты — последний день, до которого покупатель обещал оплатить продажу в долг. После него срок прошёл.',
+    tg: 'Мӯҳлати пардохт — рӯзи охирест, ки харидор ваъда дод то он фурӯши қарзиро пардохт кунад. Баъд аз он мӯҳлат гузаштааст.',
+  },
 }
 
 export const glossaryLink: Record<GlossaryLang, string> = {
