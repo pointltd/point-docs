@@ -107,4 +107,22 @@ Debts belong to the whole business, not to one :term[point]{id="point"}: a custo
   ---
   See who owes what at the till, take a repayment and print a slip again.
   ::
+
+  ::card
+  ---
+  icon: i-lucide-chart-column
+  title: Debt reports
+  to: /en/debts/reports
+  ---
+  Who is late, debt in a period, credit, and the money you received.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-receipt-text
+  title: What the debt slips look like
+  to: /en/debts/slips
+  ---
+  A picture of each slip and what is on it.
+  ::
 ::
