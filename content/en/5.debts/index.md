@@ -53,4 +53,22 @@ Debts belong to the whole business, not to one :term[point]{id="point"}: a custo
   ---
   What was sold on debt, what is paid and what is left, and the date to pay by.
   ::
+
+  ::card
+  ---
+  icon: i-lucide-shopping-bag
+  title: Sell on debt
+  to: /en/debts/sell-on-debt
+  ---
+  At the till: choose the debtor, get their consent and print the slips.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-hand-coins
+  title: Take a repayment
+  to: /en/debts/take-repayment
+  ---
+  Record money a customer brings to pay their debt.
+  ::
 ::
