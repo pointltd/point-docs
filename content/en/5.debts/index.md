@@ -1,0 +1,29 @@
+---
+title: "Debts: sell now, get paid later"
+description: "Let trusted customers take goods now and pay later, see who owes you and how much, and take their repayments."
+navigation:
+  icon: i-lucide-hand-coins
+---
+
+Some customers take goods now and pay later. Partha writes each such sale down as a debt of that customer, prints a slip with their name, and shows you who owes how much, so you can stop keeping a notebook.
+
+Debts belong to the whole business, not to one :term[point]{id="point"}: a customer can buy on debt at one point and pay back at another.
+
+::note
+**Partha does not check your bank.** When a cashier marks a sale or a repayment as a transfer, Partha believes them. Check in your bank app that the money really came.
+::
+
+::note
+**A till with no internet may not know about a sale made at another till.** What a till shows as owed is what it knew at its last update. The back office always shows the full amount.
+::
+
+::card-group
+  ::card
+  ---
+  icon: i-lucide-settings
+  title: Turn on debt sales
+  to: /en/debts/debt-settings
+  ---
+  Turn debt sales on, set the limit and days to pay, and choose what the tills may do.
+  ::
+::
