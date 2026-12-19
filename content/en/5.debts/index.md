@@ -26,4 +26,31 @@ Debts belong to the whole business, not to one :term[point]{id="point"}: a custo
   ---
   Turn debt sales on, set the limit and days to pay, and choose what the tills may do.
   ::
+
+  ::card
+  ---
+  icon: i-lucide-users
+  title: See who owes you
+  to: /en/debts/debtors
+  ---
+  The Debtors list: who owes, how much, since when and who is past the date to pay by.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-user-round
+  title: One debtor
+  to: /en/debts/debtor
+  ---
+  A customer's debts, repayments, credit and terms on one page.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-file-text
+  title: One debt sale
+  to: /en/debts/debt-sale
+  ---
+  What was sold on debt, what is paid and what is left, and the date to pay by.
+  ::
 ::
