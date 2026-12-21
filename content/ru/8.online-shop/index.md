@@ -196,4 +196,22 @@ navigation:
   ---
   Что покупатель видит на странице заказа и странице чека и как дать ему ссылку.
   ::
+
+  ::card
+  ---
+  icon: i-lucide-bell-ring
+  title: Требует внимания
+  to: /ru/online-shop/needs-attention
+  ---
+  Заказы и денежные вопросы, которые ждут сотрудника.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-chart-column
+  title: Отчёты по заказам
+  to: /ru/online-shop/reports
+  ---
+  Итоги ваших онлайн-заказов, оплат и доставок.
+  ::
 ::
