@@ -196,4 +196,22 @@ Customers can order from your business online. Before that, decide where you del
   ---
   What the customer sees on the order page and the receipt page, and how to give a link.
   ::
+
+  ::card
+  ---
+  icon: i-lucide-bell-ring
+  title: Needs attention
+  to: /en/online-shop/needs-attention
+  ---
+  Orders and money problems that wait for a team member.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-chart-column
+  title: Order reports
+  to: /en/online-shop/reports
+  ---
+  Totals of your online orders, payments and deliveries.
+  ::
 ::
