@@ -200,7 +200,7 @@ navigation:
   ::card
   ---
   icon: i-lucide-bell-ring
-  title: Диққат лозим
+  title: Диққат мехоҳад
   to: /tg/online-shop/needs-attention
   ---
   Фармоишҳо ва масъалаҳои пулӣ, ки интизори корманданд.
