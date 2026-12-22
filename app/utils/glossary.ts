@@ -104,6 +104,11 @@ export const glossary: Record<string, Record<GlossaryLang, string>> = {
     ru: 'Срок оплаты — последний день, до которого покупатель обещал оплатить продажу в долг. После него срок прошёл.',
     tg: 'Мӯҳлати пардохт — рӯзи охирест, ки харидор ваъда дод то он фурӯши қарзиро пардохт кунад. Баъд аз он мӯҳлат гузаштааст.',
   },
+  'customer-account': {
+    en: 'A customer account lets a person who buys from your online shop sign in with a code from an email, keep addresses and see their orders.',
+    ru: 'Аккаунт покупателя позволяет человеку, который покупает в вашем интернет-магазине, входить по коду из письма, хранить адреса и видеть свои заказы.',
+    tg: 'Аккаунти харидор ба шахсе, ки аз мағозаи онлайни шумо мехарад, имкон медиҳад бо рамзи мактуб ворид шавад, суроғаҳоро нигоҳ дорад ва фармоишҳои худро бубинад.',
+  },
 }
 
 export const glossaryLink: Record<GlossaryLang, string> = {
