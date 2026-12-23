@@ -1,0 +1,11 @@
+{
+  "secrets": [
+    "whsec_ZXhhbXBsZS1zZWNyZXQtb25lLW5vdC1mb3ItdXNlISE=",
+    "whsec_ZXhhbXBsZS1zZWNyZXQtdHdvLW5vdC1mb3ItdXNlISE="
+  ],
+  "id": "evt_example01",
+  "timestamp": 1768469400,
+  "body": "{\"id\":\"evt_example01\",\"type\":\"order.placed\",\"version\":1,\"mode\":\"test\",\"created_at\":\"2026-01-15T09:30:00Z\",\"data\":{\"order_id\":\"ord_example01\",\"status\":\"placed\",\"previous_status\":\"\",\"note\":\"Санҷиш: ҳуҷҷати намунавӣ ✓\"}}",
+  "header": "v1,txvFqA2dYIWpQ4cU8Wmxwnu399JHzOyXOvCIg9QH+6c=",
+  "header_both": "v1,txvFqA2dYIWpQ4cU8Wmxwnu399JHzOyXOvCIg9QH+6c= v1,lG3FPov4U1EXfF4CiklMcOu/8Jbm/M3wpQ1quhE+RJ0="
+}

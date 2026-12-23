@@ -109,6 +109,11 @@ export const glossary: Record<string, Record<GlossaryLang, string>> = {
     ru: 'Аккаунт покупателя позволяет человеку, который покупает в вашем интернет-магазине, входить по коду из письма, хранить адреса и видеть свои заказы.',
     tg: 'Аккаунти харидор ба шахсе, ки аз мағозаи онлайни шумо мехарад, имкон медиҳад бо рамзи мактуб ворид шавад, суроғаҳоро нигоҳ дорад ва фармоишҳои худро бубинад.',
   },
+  webhook: {
+    en: 'A webhook is a web address on your own server. Partha sends a message to it when something changes in your shop.',
+    ru: 'Вебхук — это веб-адрес на вашем сервере. Partha отправляет туда сообщение, когда в магазине что-то меняется.',
+    tg: 'Вебхук суроғаи веб дар сервери шумост. Вақте дар мағоза чизе тағйир меёбад, Partha ба он паём мефиристад.',
+  },
 }
 
 export const glossaryLink: Record<GlossaryLang, string> = {

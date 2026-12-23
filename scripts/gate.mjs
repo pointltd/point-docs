@@ -26,6 +26,9 @@ const steps = [
         },
       },
   { name: 'script tests', run: () => sh('node', ['--test', 'scripts/']) },
+  // The full run also compares with the source repo (../partha or PARTHA_DIR); a missing checkout is a failure.
+  { name: 'api reference', run: () => sh('node', ['scripts/api-reference.mjs', '--check', ...(urgent ? [] : ['--source'])]) },
+  { name: 'public words', run: () => sh('node', ['scripts/public-words.mjs']) },
   { name: 'terraform fmt', run: () => sh('terraform', ['fmt', '-check', '-recursive', TF_ROOT]) },
 ]
 

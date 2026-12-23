@@ -82,6 +82,15 @@ navigation:
 
   ::card
   ---
+  icon: i-lucide-webhook
+  title: Вебхуки
+  to: /ru/online-shop/webhooks
+  ---
+  Partha сообщит вашему сайту или серверу, когда что-то изменится.
+  ::
+
+  ::card
+  ---
   icon: i-lucide-wallet
   title: Настройки оплаты
   to: /ru/online-shop/payment

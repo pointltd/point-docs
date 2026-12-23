@@ -56,6 +56,30 @@ Write so that a person with no knowledge of software, accounting or law understa
   warehouse or a cafe. Write it with the term component (below) in running text; do not call it "store" or "branch".
 - No jargon from our code: no "endpoint", "module", "GRN", "point_id". Say "store" or the name the app uses.
 
+## The Developers section
+
+`11.developers/` is for people who write programs against the shop API. The rule "no jargon" does not hold there: use
+the words a developer expects and keep paths, fields and codes in backticks. The other rules hold.
+
+- The guides are written by hand in all three languages.
+- The code on the signature guide comes from `scripts/samples/`, tested against the signature vector (PHP and Python
+  in Docker). Change the file, then run `node scripts/samples.mjs --write`. Never edit the code on a page.
+- The reference pages (`*.reference-*.md`) and the changelog (`*.changelog.md`) are generated. **Never edit them by
+  hand.** Their body is English in all three folders; `ru` and `tg` have their own title, description and note.
+- They are made from `public/shop-api/openapi.json`, a pinned copy of the file in the backend repo (`../partha`, or set
+  `PARTHA_DIR`). `scripts/api-reference.pin.json` names the commit. Wrong text is fixed in that repo, then synced again.
+
+```bash
+node scripts/api-reference.mjs --sync --commit <40 hex>   # copy the file from that commit and write the pages
+node scripts/api-reference.mjs --check --source           # pages, copy and the backend's main branch agree
+node scripts/public-words.mjs                             # nothing internal in the API and online shop pages
+node scripts/public-words.mjs --range origin/main..HEAD   # the same over everything a push would publish
+```
+
+This repo is public, so **pushing a branch publishes it**, with every older commit of the branch. Run the `--range`
+check before a push. Put a made-up value that must be allowed, or a published address, in `scripts/public-words.mjs`
+one by one, with a reason.
+
 ## Research before writing
 
 Before writing a new page or a new term, look at how similar apps describe the same feature, so our text uses the
@@ -90,6 +114,7 @@ content/<lang>/
   8.online-shop/              delivery zones, delivery options, selling online from a point
   9.markets/<country>/        country guides: taxes, receipts, legal requirements
   10.help/                    FAQ, troubleshooting, glossary, what's new, contact us
+  11.developers/              the shop API: guides, reference and changelog, for developers
 ```
 
 - Section titles use the app's menu words in each language. Pages for a screen sit in the section of that screen, so
