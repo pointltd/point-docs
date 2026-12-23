@@ -214,4 +214,22 @@ Customers can order from your business online. Before that, decide where you del
   ---
   Totals of your online orders, payments and deliveries.
   ::
+
+  ::card
+  ---
+  icon: i-lucide-users
+  title: Customers
+  to: /en/online-shop/customers
+  ---
+  Find customers, see their orders and debts, block or delete them.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-user-round-check
+  title: Customer accounts
+  to: /en/online-shop/customer-accounts
+  ---
+  Let customers sign in with a code, and set the privacy page link.
+  ::
 ::
