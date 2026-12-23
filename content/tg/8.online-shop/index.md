@@ -82,6 +82,15 @@ navigation:
 
   ::card
   ---
+  icon: i-lucide-webhook
+  title: Вебхукҳо
+  to: /tg/online-shop/webhooks
+  ---
+  Partha ба сомона ё сервери шумо хабар медиҳад, вақте чизе тағйир меёбад.
+  ::
+
+  ::card
+  ---
   icon: i-lucide-wallet
   title: Танзимоти пардохт
   to: /tg/online-shop/payment

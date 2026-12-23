@@ -82,6 +82,15 @@ Customers can order from your business online. Before that, decide where you del
 
   ::card
   ---
+  icon: i-lucide-webhook
+  title: Webhooks
+  to: /en/online-shop/webhooks
+  ---
+  Let Partha tell your website or server when something changes.
+  ::
+
+  ::card
+  ---
   icon: i-lucide-wallet
   title: Payment settings
   to: /en/online-shop/payment
