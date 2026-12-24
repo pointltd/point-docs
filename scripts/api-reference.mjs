@@ -82,7 +82,7 @@ const ENGLISH_ONLY = {
   ru: 'Эта страница только на английском языке. Руководства есть на русском: [API магазина](/ru/developers).',
   tg: 'Ин саҳифа танҳо ба забони англисӣ аст. Дастурҳо ба тоҷикӣ ҳастанд: [API-и мағоза](/tg/developers).',
 }
-const DELAY = 'An event can come up to 5 minutes after the change.'
+const DELAY = 'An event usually comes within 5 minutes of the change.'
 
 const METHODS = ['get', 'post', 'put', 'patch', 'delete']
 const KINDS = { server: 'Server', storefront: 'Storefront' }
