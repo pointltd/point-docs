@@ -534,7 +534,7 @@ const EXPECTED = {
     '---',
     '',
     '::note',
-    'An event can come up to 5 minutes after the change.',
+    'An event usually comes within 5 minutes of the change.',
     '::',
     '',
     '[]{#message}',
