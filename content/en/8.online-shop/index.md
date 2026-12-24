@@ -82,6 +82,15 @@ Customers can order from your business online. Before that, decide where you del
 
   ::card
   ---
+  icon: i-lucide-webhook
+  title: Webhooks
+  to: /en/online-shop/webhooks
+  ---
+  Let Partha tell your website or server when something changes.
+  ::
+
+  ::card
+  ---
   icon: i-lucide-wallet
   title: Payment settings
   to: /en/online-shop/payment
@@ -195,5 +204,41 @@ Customers can order from your business online. Before that, decide where you del
   to: /en/online-shop/customer-pages
   ---
   What the customer sees on the order page and the receipt page, and how to give a link.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-bell-ring
+  title: Needs attention
+  to: /en/online-shop/needs-attention
+  ---
+  Orders and money problems that wait for a team member.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-chart-column
+  title: Order reports
+  to: /en/online-shop/reports
+  ---
+  Totals of your online orders, payments and deliveries.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-users
+  title: Customers
+  to: /en/online-shop/customers
+  ---
+  Find customers, see their orders and debts, block or delete them.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-user-round-check
+  title: Customer accounts
+  to: /en/online-shop/customer-accounts
+  ---
+  Let customers sign in with a code, and set the privacy page link.
   ::
 ::

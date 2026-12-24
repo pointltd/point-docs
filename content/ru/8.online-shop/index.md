@@ -82,6 +82,15 @@ navigation:
 
   ::card
   ---
+  icon: i-lucide-webhook
+  title: Вебхуки
+  to: /ru/online-shop/webhooks
+  ---
+  Partha сообщит вашему сайту или серверу, когда что-то изменится.
+  ::
+
+  ::card
+  ---
   icon: i-lucide-wallet
   title: Настройки оплаты
   to: /ru/online-shop/payment
@@ -195,5 +204,41 @@ navigation:
   to: /ru/online-shop/customer-pages
   ---
   Что покупатель видит на странице заказа и странице чека и как дать ему ссылку.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-bell-ring
+  title: Требует внимания
+  to: /ru/online-shop/needs-attention
+  ---
+  Заказы и денежные вопросы, которые ждут сотрудника.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-chart-column
+  title: Отчёты по заказам
+  to: /ru/online-shop/reports
+  ---
+  Итоги ваших онлайн-заказов, оплат и доставок.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-users
+  title: Покупатели
+  to: /ru/online-shop/customers
+  ---
+  Найдите покупателей, посмотрите их заказы и долги, заблокируйте или удалите.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-user-round-check
+  title: Аккаунты покупателей
+  to: /ru/online-shop/customer-accounts
+  ---
+  Дайте покупателям входить по коду и укажите ссылку на страницу о конфиденциальности.
   ::
 ::

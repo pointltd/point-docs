@@ -89,6 +89,31 @@ export const glossary: Record<string, Record<GlossaryLang, string>> = {
     ru: 'Страница чека показывает покупателю один чек, с фискальным номером и QR-кодом, когда чек зарегистрирован.',
     tg: 'Саҳифаи чек як чекро ба харидор нишон медиҳад, бо рақами фискалӣ ва QR-код, вақте чек ба қайд гирифта шудааст.',
   },
+  debtor: {
+    en: 'A debtor is a customer who bought on debt and owes your business money, or who has credit with you.',
+    ru: 'Должник — покупатель, который купил в долг и должен вашему бизнесу деньги, или у которого есть переплата.',
+    tg: 'Қарздор — харидорест, ки ба қарз харидааст ва ба тиҷорати шумо пул қарздор аст, ё пардохти зиёдатӣ дорад.',
+  },
+  credit: {
+    en: 'Credit is money the business owes a customer, for example after they paid more than they owed. It pays their next debt sale by itself, or you pay it out.',
+    ru: 'Переплата — деньги, которые бизнес должен покупателю, например когда он заплатил больше, чем был должен. Она сама гасит его следующую продажу в долг, или вы её выплачиваете.',
+    tg: 'Пардохти зиёдатӣ — пулест, ки тиҷорат ба харидор қарздор аст, масалан вақте ки ӯ аз қарзаш зиёд пардохт кард. Он фурӯши навбатии қарзии ӯро худ пардохт мекунад, ё шумо онро бармегардонед.',
+  },
+  'pay-by-date': {
+    en: 'The date to pay by is the last day the customer agreed to pay a debt sale. After it, the debt is past the date.',
+    ru: 'Срок оплаты — последний день, до которого покупатель обещал оплатить продажу в долг. После него срок прошёл.',
+    tg: 'Мӯҳлати пардохт — рӯзи охирест, ки харидор ваъда дод то он фурӯши қарзиро пардохт кунад. Баъд аз он мӯҳлат гузаштааст.',
+  },
+  'customer-account': {
+    en: 'A customer account lets a person who buys from your online shop sign in with a code from an email, keep addresses and see their orders.',
+    ru: 'Аккаунт покупателя позволяет человеку, который покупает в вашем интернет-магазине, входить по коду из письма, хранить адреса и видеть свои заказы.',
+    tg: 'Аккаунти харидор ба шахсе, ки аз мағозаи онлайни шумо мехарад, имкон медиҳад бо рамзи мактуб ворид шавад, суроғаҳоро нигоҳ дорад ва фармоишҳои худро бубинад.',
+  },
+  webhook: {
+    en: 'A webhook is a web address on your own server. Partha sends a message to it when something changes in your shop.',
+    ru: 'Вебхук — это веб-адрес на вашем сервере. Partha отправляет туда сообщение, когда в магазине что-то меняется.',
+    tg: 'Вебхук суроғаи веб дар сервери шумост. Вақте дар мағоза чизе тағйир меёбад, Partha ба он паём мефиристад.',
+  },
 }
 
 export const glossaryLink: Record<GlossaryLang, string> = {

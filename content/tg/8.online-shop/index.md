@@ -82,6 +82,15 @@ navigation:
 
   ::card
   ---
+  icon: i-lucide-webhook
+  title: Вебхукҳо
+  to: /tg/online-shop/webhooks
+  ---
+  Partha ба сомона ё сервери шумо хабар медиҳад, вақте чизе тағйир меёбад.
+  ::
+
+  ::card
+  ---
   icon: i-lucide-wallet
   title: Танзимоти пардохт
   to: /tg/online-shop/payment
@@ -195,5 +204,41 @@ navigation:
   to: /tg/online-shop/customer-pages
   ---
   Харидор дар саҳифаи фармоиш ва саҳифаи чек чиро мебинад ва ба ӯ истинодро чӣ тавр додан мумкин аст.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-bell-ring
+  title: Диққат мехоҳад
+  to: /tg/online-shop/needs-attention
+  ---
+  Фармоишҳо ва масъалаҳои пулӣ, ки интизори корманданд.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-chart-column
+  title: Ҳисоботи фармоишҳо
+  to: /tg/online-shop/reports
+  ---
+  Ҷамъбасти фармоишҳо, пардохтҳо ва расонидани онлайни шумо.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-users
+  title: Харидорон
+  to: /tg/online-shop/customers
+  ---
+  Харидоронро ёбед, фармоиш ва қарзҳои онҳоро бинед, масдуд ё нест кунед.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-user-round-check
+  title: Аккаунтҳои харидорон
+  to: /tg/online-shop/customer-accounts
+  ---
+  Ба харидорон иҷозат диҳед, ки бо рамз ворид шаванд, ва истиноди саҳифаи махфиятро нависед.
   ::
 ::

@@ -1,0 +1,228 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "Made-up shop", "version": "2030-02-01" },
+  "servers": [{ "url": "https://api.example.com/shop/v1" }],
+  "x-rate-limits": {
+    "general": { "server": { "per_minute": 300, "per": "key" }, "storefront": { "per_minute": 120, "per": "address" } },
+    "customer": { "server": null, "storefront": { "per_minute": 120, "per": "address" } }
+  },
+  "x-changelog": [
+    { "date": "2030-02-01", "changes": [{ "type": "added", "text": "The field `colour` on things." }, { "type": "fixed", "text": "Times are sent in UTC." }] },
+    { "date": "2030-01-01", "changes": [{ "type": "added", "text": "First version." }] }
+  ],
+  "paths": {
+    "/catalog/things": {
+      "get": {
+        "operationId": "list-things",
+        "summary": "List the things",
+        "description": "Returns things, newest first. Note: a page holds :word items at most | see {limits}.",
+        "security": [{ "serverKey": [] }, { "storefrontKey": [] }],
+        "x-keys": ["server", "storefront"],
+        "x-scope": { "server": "catalog", "storefront": "catalog" },
+        "x-customer-token": "none",
+        "x-error-codes": ["slow_down"],
+        "x-rate-limit": "general",
+        "parameters": [
+          { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1, "default": 1 }, "description": "Which page." },
+          { "name": "q", "in": "query", "required": true, "schema": { "type": "string", "maxLength": 60 }, "description": "Text to look for." }
+        ],
+        "responses": {
+          "200": {
+            "description": "The things.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ThingList" },
+                "examples": { "one": { "x-golden": "things", "value": { "data": [{ "id": "thing_1", "name": "Blue cup", "colour": null }], "total": 1 } } }
+              }
+            }
+          },
+          "429": { "description": "Too many calls." }
+        }
+      }
+    },
+    "/orders": {
+      "post": {
+        "operationId": "place-order",
+        "summary": "Place an order",
+        "description": "Makes an order from lines.\n\nSend the same key again to get the same answer.",
+        "security": [{ "serverKey": [] }, { "storefrontKey": [] }],
+        "x-keys": ["server", "storefront"],
+        "x-scope": { "server": "order", "storefront": null },
+        "x-customer-token": "optional",
+        "x-error-codes": ["price_changed", "out_of_stock"],
+        "x-field-codes": ["quantity_invalid"],
+        "x-rate-limit": "general",
+        "parameters": [{ "$ref": "#/components/parameters/OnceKey" }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["lines"],
+                "properties": {
+                  "lines": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": ["thing_id", "quantity"],
+                      "properties": {
+                        "thing_id": { "type": "string" },
+                        "quantity": { "oneOf": [{ "type": "integer" }, { "type": "string" }], "description": "How many." }
+                      }
+                    }
+                  },
+                  "kind": { "type": "string", "enum": ["pickup", "delivery"], "description": "Pick one: `pickup` or `delivery`." },
+                  "note": { "type": ["string", "null"] }
+                }
+              },
+              "example": { "lines": [{ "thing_id": "thing_1", "quantity": 2 }], "note": "Ann's order" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The new order.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Order" },
+                "example": { "id": "order_1", "created_at": "2030-01-02T03:04:05Z", "total": { "amount": 3600, "currency": "TJS" } }
+              }
+            }
+          },
+          "409": { "description": "The order cannot be made as sent." }
+        }
+      }
+    },
+    "/customer": {
+      "get": {
+        "operationId": "get-customer",
+        "summary": "Read the signed-in customer",
+        "description": "Returns the customer of the token.",
+        "security": [{ "storefrontKey": [], "customerToken": [] }],
+        "x-keys": ["storefront"],
+        "x-scope": { "server": null, "storefront": null },
+        "x-customer-token": "required",
+        "x-error-codes": ["slow_down"],
+        "x-rate-limit": "customer",
+        "responses": {
+          "204": { "description": "Nothing to show." }
+        }
+      }
+    }
+  },
+  "webhooks": {
+    "thing.updated": {
+      "post": {
+        "summary": "A thing changed",
+        "description": "Sent when a thing changes.",
+        "parameters": [{ "name": "webhook-id", "in": "header", "required": true, "schema": { "type": "string" }, "description": "The same on every retry." }],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["id", "type", "data"],
+                "properties": {
+                  "id": { "type": "string", "description": "ID of the event." },
+                  "type": { "const": "thing.updated" },
+                  "data": { "type": "object", "required": ["thing_id"], "properties": { "thing_id": { "type": "string" } } }
+                }
+              },
+              "example": { "id": "evt_1", "type": "thing.updated", "data": { "thing_id": "thing_1" } }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Received." } }
+      }
+    },
+    "order.placed": {
+      "post": {
+        "summary": "An order was placed",
+        "description": "Sent once for each new order.",
+        "parameters": [{ "name": "webhook-id", "in": "header", "required": true, "schema": { "type": "string" }, "description": "The same on every retry." }],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["id", "type", "data"],
+                "properties": {
+                  "id": { "type": "string", "description": "ID of the event." },
+                  "type": { "const": "order.placed" },
+                  "data": { "$ref": "#/components/schemas/Order" }
+                }
+              },
+              "example": { "id": "evt_2", "type": "order.placed", "data": { "id": "order_1", "created_at": "2030-01-02T03:04:05Z", "total": { "amount": 3600, "currency": "TJS" } } }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Received." } }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "serverKey": { "type": "http", "scheme": "bearer" },
+      "storefrontKey": { "type": "http", "scheme": "bearer" },
+      "customerToken": { "type": "apiKey", "in": "header", "name": "X-Customer-Token", "description": "The token from sign-in." }
+    },
+    "parameters": {
+      "OnceKey": { "name": "Idempotency-Key", "in": "header", "required": true, "schema": { "type": "string" }, "description": "A new value for each order.", "example": "made-up-1" }
+    },
+    "schemas": {
+      "Money": {
+        "type": "object",
+        "required": ["amount", "currency"],
+        "properties": {
+          "amount": { "type": "integer", "description": "Minor units." },
+          "currency": { "type": "string" }
+        }
+      },
+      "ThingList": {
+        "type": "object",
+        "required": ["data", "total"],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "name", "colour"],
+              "properties": {
+                "id": { "type": "string" },
+                "name": { "type": "string" },
+                "colour": { "type": ["string", "null"] }
+              }
+            }
+          },
+          "total": { "type": "integer" }
+        }
+      },
+      "Order": {
+        "type": "object",
+        "required": ["id", "created_at", "total"],
+        "properties": {
+          "id": { "type": "string" },
+          "created_at": { "type": "string", "format": "date-time" },
+          "total": { "$ref": "#/components/schemas/Money" },
+          "paid_at": { "anyOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }] }
+        }
+      },
+      "ErrorCode": {
+        "type": "string",
+        "enum": ["price_changed", "out_of_stock", "slow_down"],
+        "x-codes": {
+          "price_changed": { "status": [409], "text": "The total changed. Quote again." },
+          "out_of_stock": { "status": [409, 422], "text": "Lower the quantity or remove the line." },
+          "slow_down": { "status": [429], "text": "Wait, then try again: see `Retry-After`." }
+        }
+      },
+      "FieldCode": {
+        "type": "string",
+        "enum": ["quantity_invalid"],
+        "x-codes": { "quantity_invalid": { "status": [422], "text": "Send a number above zero." } }
+      }
+    }
+  }
+}
