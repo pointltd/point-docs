@@ -7,6 +7,8 @@ navigation:
 
 Everything about the business itself: creating it, adding points, VAT, your profile and signing in.
 
+In the menu, **Business** holds what belongs to the whole business. Its items are **Overview**, **Products**, **Prices**, **Customers**, **Debts**, **Reports**, **Team** and **Settings**. **Points**, **Plan** and **Activity log** open from **Settings**. You see only the items you may use.
+
 ::card-group
   ::card
   ---
@@ -47,7 +49,7 @@ Everything about the business itself: creating it, adding points, VAT, your prof
   ::card
   ---
   icon: i-lucide-credit-card
-  title: Plan and billing
+  title: Plan
   to: /en/business/plan-and-billing
   ---
   Find the Plan page of your business and see what it shows today.
@@ -74,7 +76,7 @@ Everything about the business itself: creating it, adding points, VAT, your prof
   ::card
   ---
   icon: i-lucide-lock
-  title: Close past days
+  title: Lock past days
   to: /en/business/close-past-days
   ---
   Stop anyone from changing sales and documents for days that are finished.
