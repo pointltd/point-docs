@@ -5,7 +5,7 @@ navigation:
   icon: i-lucide-sparkles
 ---
 
-You can connect Claude, ChatGPT or Claude Code to Partha and then ask about your shop in a chat. The app sees one business, with your own rights and never more.
+You can connect Claude, ChatGPT or Claude Code to Partha and then ask about your business in a chat. The app sees one business, with your own rights and never more.
 
 ::note
 Connecting opens step by step. It may not be available on your account yet. Then Partha says **Not available yet** and nothing is connected.
