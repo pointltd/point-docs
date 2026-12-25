@@ -32,7 +32,7 @@ Everything you do at the till, in the order of a working day.
   title: Make a sale
   to: /en/cashier/make-sale
   ---
-  Add products to a sale at the cash desk, change the amounts and give a discount, then go to payment.
+  Add products to a sale on the selling screen, change the amounts and give a discount, then go to payment.
   ::
 
   ::card
@@ -50,7 +50,7 @@ Everything you do at the till, in the order of a working day.
   title: Receipts
   to: /en/cashier/receipts
   ---
-  Print a receipt, and find today's receipts at the cash desk.
+  Print a receipt, and find today's receipts on the selling screen.
   ::
 
   ::card
