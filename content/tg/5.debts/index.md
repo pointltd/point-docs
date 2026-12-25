@@ -37,6 +37,9 @@ navigation:
 ::card-group
   ::card
   ---
+
+::screenshot{src="debts/debts-1" alt="Саҳифаи «Қарзҳо» бо ҷадвалакҳои қарзи харидорон ва қарзи шумо ба таъминкунандагон ва рӯйхати қарздорон"}
+::
   icon: i-lucide-settings
   title: Фурӯш ба қарзро фаъол кунед
   to: /tg/debts/debt-settings

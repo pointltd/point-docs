@@ -11,6 +11,9 @@ The money questions in one place.
 
 The app lists the reports in one place. Open your business, then **Reports**. You see only the reports you may open. A report of one :term[point]{id="point"} shows the point under its name. If it says **Choose a point**, press it and choose one. If you may open no report, the page says **No reports for you yet**: ask the business owner to add you to a point or give you more rights.
 
+::screenshot{src="reports/reports-1" alt="The Reports page with the reports grouped by Cash desk, Stock, Debts and Online shop"}
+::
+
 | Report | What it answers | Also in the app | How to read it |
 | --- | --- | --- | --- |
 | **Cash report** | Money in the till by day and shift. | **Cash desk** | [Daily cash report](/en/reports/cash-report) |

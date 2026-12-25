@@ -37,6 +37,9 @@ You can also reach your debts to suppliers from:
 ::card-group
   ::card
   ---
+
+::screenshot{src="debts/debts-1" alt="The Debts page with the tabs Customers owe you and You owe suppliers, and the list of debtors"}
+::
   icon: i-lucide-settings
   title: Turn on debt sales
   to: /en/debts/debt-settings

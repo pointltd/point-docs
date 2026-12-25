@@ -37,6 +37,9 @@ navigation:
 ::card-group
   ::card
   ---
+
+::screenshot{src="debts/debts-1" alt="Страница «Долги» с вкладками «Вам должны покупатели» и «Вы должны поставщикам» и списком должников"}
+::
   icon: i-lucide-settings
   title: Включите продажи в долг
   to: /ru/debts/debt-settings

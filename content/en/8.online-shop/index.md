@@ -9,6 +9,9 @@ Customers can order from your business online. Before that, decide where you del
 
 **Online shop** is its own app in the menu. The daily pages come first: **Overview**, **Orders**, **Payments**, **Reports** and **Courier cash**. Under them are **Shop setup** (tabs **Delivery**, **Payment methods** and **Order rules**) and **For developers** (tabs **API keys** and **Webhooks**). You see only what your access allows.
 
+::screenshot{src="menu/online-shop" alt="The menu of the Online shop app: the daily pages first, then Shop setup and For developers"}
+::
+
 **Customers** is in the **Business** menu, also when you do not sell online.
 
 ::card-group
