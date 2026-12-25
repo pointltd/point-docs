@@ -7,6 +7,13 @@ navigation:
 
 Customers can order from your business online. Before that, decide where you deliver, how much it costs, how long it takes and which of your points ship the orders. Before you sell online, choose how your fiscal receipts are handled: through Partha, or outside Partha by your business itself. See [Choose how fiscal receipts are handled](/en/online-shop/fiscal-register#fiscal-choice).
 
+**Online shop** is its own app in the menu. The daily pages come first: **Overview**, **Orders**, **Payments**, **Reports** and **Courier cash**. Under them are **Shop setup** (tabs **Delivery**, **Payment methods** and **Order rules**) and **For developers** (tabs **API keys** and **Webhooks**). You see only what your access allows.
+
+::screenshot{src="menu/online-shop" alt="The menu of the Online shop app: the daily pages first, then Shop setup and For developers"}
+::
+
+**Customers** is in the **Business** menu, also when you do not sell online.
+
 ::card-group
   ::card
   ---
@@ -92,7 +99,7 @@ Customers can order from your business online. Before that, decide where you del
   ::card
   ---
   icon: i-lucide-wallet
-  title: Payment settings
+  title: Payment methods
   to: /en/online-shop/payment
   ---
   Choose cash on delivery or transfer and enter the transfer details.
@@ -101,7 +108,7 @@ Customers can order from your business online. Before that, decide where you del
   ::card
   ---
   icon: i-lucide-sliders-horizontal
-  title: Order settings
+  title: Order rules
   to: /en/online-shop/order-settings
   ---
   Choose how orders are confirmed and set the limits.
@@ -218,7 +225,7 @@ Customers can order from your business online. Before that, decide where you del
   ::card
   ---
   icon: i-lucide-chart-column
-  title: Order reports
+  title: Online shop reports
   to: /en/online-shop/reports
   ---
   Totals of your online orders, payments and deliveries.

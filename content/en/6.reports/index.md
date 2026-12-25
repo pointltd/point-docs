@@ -7,6 +7,23 @@ navigation:
 
 The money questions in one place.
 
+## The Reports page
+
+The app lists the reports in one place. Open your business, then **Reports**. You see only the reports you may open. A report of one :term[point]{id="point"} shows the point under its name. If it says **Choose a point**, press it and choose one. If you may open no report, the page says **No reports for you yet**: ask the business owner to add you to a point or give you more rights.
+
+::screenshot{src="reports/reports-1" alt="The Reports page with the reports grouped by Cash desk, Stock, Debts and Online shop"}
+::
+
+| Report | What it answers | Also in the app | How to read it |
+| --- | --- | --- | --- |
+| **Cash report** | Money in the till by day and shift. | **Cash desk** | [Daily cash report](/en/reports/cash-report) |
+| **Profit** | What you earned on sales. | **Cash desk** | [See your profit](/en/reports/profit) |
+| **Stock value** | What the goods in stock cost you. | **Warehouse**, **Stock** | [Check your stock](/en/warehouse/check-stock) |
+| **Stock count report** | Missing and extra goods found in counts. | **Warehouse**, **Stock counts** | [Count your stock](/en/warehouse/stock-count) |
+| **Customer debt reports** | Debts by age, period and money received. | **Debts**, **Customers owe you** | [Debt reports](/en/debts/reports) |
+| **Supplier debts by age** | How late your payments are. | **Debts**, **You owe suppliers** | [Pay your suppliers](/en/warehouse/pay-suppliers) |
+| **Online shop reports** | Orders by day and status. Shown only when the online shop is on. | **Online shop**, **Reports** | [Online shop reports](/en/online-shop/reports) |
+
 ::card-group
   ::card
   ---

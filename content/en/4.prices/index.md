@@ -14,6 +14,6 @@ Tell Partha what each product costs your customers.
   title: Set a price
   to: /en/prices/set-prices
   ---
-  Tell the cash desk how much each product costs, and see your profit while you type.
+  Set what each product sells for, and see your profit while you type.
   ::
 ::
