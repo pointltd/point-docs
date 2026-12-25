@@ -114,6 +114,36 @@ export const glossary: Record<string, Record<GlossaryLang, string>> = {
     ru: 'Вебхук — это веб-адрес на вашем сервере. Partha отправляет туда сообщение, когда в магазине что-то меняется.',
     tg: 'Вебхук суроғаи веб дар сервери шумост. Вақте дар мағоза чизе тағйир меёбад, Partha ба он паём мефиристад.',
   },
+  discount: {
+    en: 'Money taken off the normal price.',
+    ru: 'Сумма, на которую уменьшают обычную цену.',
+    tg: 'Маблағе, ки аз нархи муқаррарӣ кам карда мешавад.',
+  },
+  promotion: {
+    en: 'A discount the owner sets up once, with its own goods, points and dates. Then it works by itself.',
+    ru: 'Скидка, которую владелец настраивает один раз: на какие товары, в каких точках и в какие даты. Дальше она работает сама.',
+    tg: 'Тахфифе, ки соҳиб як бор танзим мекунад: барои кадом молҳо, дар кадом нуқтаҳо ва дар кадом санаҳо. Баъд он худаш кор мекунад.',
+  },
+  'promo-code': {
+    en: 'A word or number a customer gives to get a promotion.',
+    ru: 'Слово или число, которое покупатель называет, чтобы получить акцию.',
+    tg: 'Калима ё рақаме, ки харидор барои гирифтани аксия мегӯяд.',
+  },
+  'manual-discount': {
+    en: 'A discount the cashier types in for one sale.',
+    ru: 'Скидка, которую кассир сам вводит для одной продажи.',
+    tg: 'Тахфифе, ки кассир барои як фурӯш худаш ворид мекунад.',
+  },
+  'named-discount': {
+    en: 'A discount the owner prepared, which the cashier picks by its name.',
+    ru: 'Скидка, которую владелец подготовил заранее; кассир выбирает её по названию.',
+    tg: 'Тахфифе, ки соҳиб пешакӣ тайёр кардааст; кассир онро аз рӯи номаш интихоб мекунад.',
+  },
+  'never-discounted': {
+    en: 'A product marked this way never gets a discount of any kind.',
+    ru: 'Товар с этой отметкой никогда не получает никакой скидки.',
+    tg: 'Моле, ки ин қайд дорад, ҳеҷ гоҳ ягон тахфиф намегирад.',
+  },
 }
 
 export const glossaryLink: Record<GlossaryLang, string> = {
