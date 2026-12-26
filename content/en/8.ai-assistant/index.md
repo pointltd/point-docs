@@ -1,14 +1,18 @@
 ---
 title: AI assistant
-description: "Connect Claude, ChatGPT or Claude Code to Partha and ask about your business."
+description: "Connect an AI app to Partha and ask about your business."
 navigation:
   icon: i-lucide-sparkles
 ---
 
-You can connect Claude, ChatGPT or Claude Code to Partha and then ask about your business in a chat. The app sees one business, with your own rights and never more.
+You can connect an AI app to Partha and then ask about your business in a chat. The app sees one business, with your own rights and never more.
 
 ::note
 Connecting opens step by step. It may not be available on your account yet. Then Partha says **Not available yet** and nothing is connected.
+::
+
+::warning
+**Claude Code** is checked and works with Partha. Claude on the web and on the phone is not checked yet. ChatGPT is not supported yet.
 ::
 
 ::card-group
@@ -27,7 +31,7 @@ Connecting opens step by step. It may not be available on your account yet. Then
   title: Connect ChatGPT
   to: /en/ai-assistant/connect-chatgpt
   ---
-  The same for ChatGPT, which is still being tested.
+  Not supported yet.
   ::
 
   ::card
