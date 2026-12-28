@@ -1,5 +1,5 @@
 ---
-title: "Warehouse: items, deliveries and stock"
+title: "Warehouse: products, deliveries and stock"
 description: "Add products and suppliers, receive goods, move goods between points, take goods out of stock and check what you have."
 navigation:
   icon: i-lucide-warehouse
@@ -32,7 +32,7 @@ Everything about your goods, from the day they arrive to the day they leave.
   title: Receive goods from a supplier
   to: /en/warehouse/receive-goods
   ---
-  Record the goods a supplier delivered so your stock goes up and Partha remembers what each item cost you.
+  Record the goods a supplier delivered so your stock goes up and Partha remembers what each product cost you.
   ::
 
   ::card

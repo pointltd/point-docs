@@ -17,9 +17,29 @@ Debts belong to the whole business, not to one :term[point]{id="point"}: a custo
 **A till with no internet may not know about a sale made at another till.** What a till shows as owed is what it knew at its last update. The back office always shows the full amount.
 ::
 
+## The Debts page
+
+Both kinds of debts are on one page. Open your business, then **Debts**. It has two tabs:
+
+| Tab | What it shows | Who sees it |
+| --- | --- | --- |
+| **Customers owe you** | The **Debtors** list, debt sales, repayments and credit. **Debt reports** opens the reports and **Open transfers** opens the transfers. | People with **See debtors and debts** (under **Customer debts**) |
+| **You owe suppliers** | What the business still has to pay for goods, and how late it is. See [Pay your suppliers](/en/warehouse/pay-suppliers). | People with **What you owe suppliers** (Open details) |
+
+If you have only one of the two accesses, you see only that side, without tabs.
+
+You can also reach your debts to suppliers from:
+
+- the **You owe suppliers** card on the home page of the business;
+- the line **Overdue supplier debts** under **Needs your attention** on the home page of a :term[point]{id="point"}: press **Open**;
+- the **Suppliers** page in **Warehouse**: press **Open supplier debts**.
+
 ::card-group
   ::card
   ---
+
+::screenshot{src="debts/debts-1" alt="The Debts page with the tabs Customers owe you and You owe suppliers, and the list of debtors"}
+::
   icon: i-lucide-settings
   title: Turn on debt sales
   to: /en/debts/debt-settings

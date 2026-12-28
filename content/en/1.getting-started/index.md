@@ -41,7 +41,7 @@ Start here if Partha is new to you. Follow the guided path to your first sale, o
   title: If you work at the till
   to: /en/getting-started/for-cashiers
   ---
-  Follow these pages in order for your day at the cash desk.
+  Follow these pages in order for your day at the selling screen.
   ::
 
   ::card
