@@ -17,36 +17,63 @@ Any account can connect an AI app with **Read only**: the app looks things up an
 
 ## What it can do today
 
-Today the assistant answers questions about your warehouse. Ask in your own words.
+The assistant answers questions about your business. Ask in your own words.
 
 | What you can ask about | Example question |
 | --- | --- |
 | You and your :term[points]{id="point"} | "Who am I, and which points do I have?" |
-| **Products** | "Find products with cola in the name." |
-| **Categories** | "Which categories do I have?" |
+| Your business and points: settings, working hours, contacts | "When is the Centre point open?" |
+| Your team: roles, rights and invitations | "What may Anvar do?" |
+| **Products** and **Categories** | "Find products with cola in the name." |
 | **Suppliers** | "Do I have a supplier called Sharq?" |
-| **Stock** | "How much cola do I have?" |
-| **Running low** | "What is running low?" |
+| **Stock** and what is running low | "How much cola do I have?" |
 | What your stock is worth | "What is my stock worth?" |
-| **Goods received** | "What did we receive today?" |
-| **Moved between points** | "What did we move between points this month?" |
-| **Goods taken out** (write-offs) | "What did we write off this month?" |
-| **Stock counts** | "Show my stock counts." |
+| Goods received, moved, written off and counted | "What did we write off this month?" |
+| **Prices** and what items cost you | "Which items have no price?" |
+| **Sales** | "What did we sell yesterday?" |
+| One receipt | "Show receipt 125." |
+| Cash and shifts | "Is the cash right for yesterday?" |
+| Profit | "What was our profit this month?" |
+| Tills: settings, problem sales, bank transfers | "Are there any problem sales?" |
+| What you owe suppliers | "What do we owe our suppliers?" |
+| **Activity log**: who changed what | "Who changed the price of cola?" |
+| **Notifications** | "What is new for me?" |
+| How to do something in Partha | "How do I receive goods from a supplier?" |
 
-You can also ask about one thing from a list, for example "Show receipt GR-000001."
-
-- The assistant sees only what you may see in Partha.
+- The assistant sees only what you may see in Partha. For example, costs, profit and stock value need the access **See costs and profit**.
 - A long list is cut short. The answer says how many more there are and links to the full screen in Partha.
+- If you name no period, a sales or money report answers for today, in the time zone of the point, and says which period it used.
 - You can type a name in Cyrillic or Latin letters: "kola" finds "Кола". A typing mistake is not corrected.
 - When a name fits several things, the assistant asks which one you mean.
-- To see what your stock is worth you need the access **See costs and profit**.
+- In the totals of a list of sales, a sale on debt is counted with card payments.
+- A "how do I" answer comes from these help pages. The search matches words, not meaning: if it finds nothing, ask with the words you see on the screen.
 - If you ask very many questions very fast, you have to wait a minute.
 
 ## What it cannot do yet
 
-- Tell you the prices you sell at.
-- Answer about sales, your team or your settings, or anything else outside the warehouse.
 - Change anything: it cannot add, edit or remove.
+- Tell you who owes you money, or look up a customer. A customer's name can still appear on a sale or a problem sale.
+- Answer about your online shop or your promotions. A notification or reserved stock can still mention an online order.
+- Do what is done on a screen only, such as inviting a person, changing what someone may do, changing your PIN or adding a till. Ask anyway: the assistant says where to do it and gives the link.
+
+[]{#what-is-sent}
+
+## What is sent to the AI app
+
+What you type in the chat goes to the company that makes the AI app. So does everything Partha answers, which can include:
+
+- your name, your business and its points, with their addresses, phones, emails and tax number;
+- names of staff and what they may do;
+- the phone and email of a staff member, only when you ask about that one person, and the email of each invitation;
+- suppliers with their phone, email and address, and what you owe them;
+- sales and amounts, prices and costs, stock and documents;
+- names of customers on sales and problem sales;
+- changes in the history, with the old and new values;
+- notes and other text people typed, such as a reason or the text of a bank transfer.
+
+You get only what your own rights show you. Partha never sends passwords, PIN codes, secret keys or invitation links. Typed text is sent as it was typed, so do not write secrets in notes.
+
+The AI app's own rules apply to what it receives. An owner can switch AI apps off for the business in **Team**, see [AI apps of your staff](/en/ai-assistant/connected-apps#owners).
 
 ::card-group
   ::card
