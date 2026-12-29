@@ -4,7 +4,7 @@
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt build",
-    "generate": "nuxt generate",
+    "generate": "nuxt generate && node scripts/docs-index.mjs",
     "preview": "nuxt preview",
     "check": "node scripts/check.mjs",
     "gate": "node scripts/gate.mjs"

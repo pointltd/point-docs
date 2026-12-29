@@ -2,26 +2,27 @@
 // Checks that keep broken docs from reaching the live site. See README ("Checks").
 //
 //   node scripts/check.mjs                       content checks (fast, no build)
-//   node scripts/check.mjs --app-links FILE      also check the paths the app links to (JSON list or map)
+//   node scripts/check.mjs --app-links FILE      also check the paths a list links to (JSON list or map); may be repeated
 //   node scripts/check.mjs --build               also run `pnpm generate` and check what it prerendered
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { anchorsOf, appLinkProblems, frontMatter, LANGS, routeOf, walk } from './content-pages.mjs'
+import { indexProblems } from './docs-index.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const CONTENT = join(ROOT, 'content')
 const PUBLIC = join(ROOT, 'public')
-const LANGS = ['en', 'ru', 'tg']
 
 const args = process.argv.slice(2)
 const flag = name => args.includes(name)
-const option = (name) => {
-  const i = args.indexOf(name)
-  if (i === -1) return undefined
+// Every value of an option that may be given more than once.
+const options = name => args.flatMap((arg, i) => {
+  if (arg !== name) return []
   if (!args[i + 1] || args[i + 1].startsWith('--')) fail(`${name} needs a value`)
-  return args[i + 1]
-}
+  return [args[i + 1]]
+})
 function fail(message) {
   console.error(message)
   process.exit(2)
@@ -29,21 +30,6 @@ function fail(message) {
 
 const errors = []
 const report = (where, message) => errors.push(`${where}: ${message}`)
-
-function walk(dir) {
-  return readdirSync(dir).flatMap((name) => {
-    const path = join(dir, name)
-    return statSync(path).isDirectory() ? walk(path) : [path]
-  })
-}
-
-// "3.warehouse/1.add-items.md" -> "warehouse/add-items"; "x/index.md" -> "x"; "index.md" -> ""
-const stripOrder = segment => segment.replace(/^\d+\./, '')
-function routeOf(relPath) {
-  const parts = relPath.replace(/\.md$/, '').split('/').map(stripOrder)
-  if (parts.at(-1) === 'index') parts.pop()
-  return parts.join('/')
-}
 
 // ---- 1. Same files in every language ----
 
@@ -61,24 +47,6 @@ for (const lang of LANGS) {
 }
 
 // ---- 3. Front matter (and page index for the link check) ----
-
-function frontMatter(text) {
-  const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/)
-  if (!m) return null
-  const data = {}
-  let parent = null
-  for (const line of m[1].split(/\r?\n/)) {
-    const top = line.match(/^([A-Za-z_][\w-]*):\s*(.*)$/)
-    const nested = line.match(/^\s+([A-Za-z_][\w-]*):\s*(.*)$/)
-    if (top) {
-      parent = top[1]
-      data[parent] = top[2] === '' ? {} : top[2]
-    } else if (nested && parent && typeof data[parent] === 'object') {
-      data[parent][nested[1]] = nested[2]
-    }
-  }
-  return { data, body: text.slice(m[0].length) }
-}
 
 const pages = {} // lang -> Map route -> { file, anchors }
 for (const lang of LANGS) {
@@ -115,19 +83,6 @@ for (const lang of LANGS) {
 }
 
 // ---- 2. Links and images ----
-
-// Plain-text anchors the page defines: "[]{#id}" spans and explicit {#id} marks.
-function explicitAnchors(text) {
-  return new Set([...text.matchAll(/\{#([\w-]+)\}/g)].map(m => m[1]))
-}
-function slug(heading) {
-  return heading.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/g, '-')
-}
-function anchorsOf(text) {
-  const anchors = explicitAnchors(text)
-  for (const m of text.matchAll(/^#{1,6}\s+(.+?)\s*$/gm)) anchors.add(slug(m[1].replace(/[`*_]|\{#[\w-]+\}/g, '')))
-  return anchors
-}
 
 // Targets in markdown links/images, MDC props (to, href, src, image, icon-less) and front matter (to:, src:).
 const REFERENCE = /\]\(\s*<?([^)\s>]+)|\b(?:to|href|src|image)\s*[:=]\s*["']?(\/[^\s"')}]*)/g
@@ -184,29 +139,13 @@ for (const lang of LANGS) {
 
 // ---- 4. Paths the app links to ----
 
-const appLinks = option('--app-links')
-if (appLinks) {
-  let list
-  try {
-    list = JSON.parse(readFileSync(appLinks, 'utf8'))
-  } catch (e) {
-    fail(`cannot read ${appLinks}: ${e.message}`)
-  }
-  // The app's docs-links.json maps a page name to its path; a plain list of paths works too.
-  if (list && typeof list === 'object' && !Array.isArray(list)) list = Object.values(list)
-  if (!Array.isArray(list) || list.some(p => typeof p !== 'string')) fail(`${appLinks} must be a JSON list or map of paths`)
-  for (const entry of list) {
-    const [pathPart, hash] = entry.split('#')
-    const route = pathPart.replace(/^\/+|\/+$/g, '')
-    for (const lang of LANGS) {
-      const page = pages[lang].get(route)
-      if (!page) report(`app link "${entry}"`, `no page in ${lang}`)
-      else if (hash && !anchorsOf(page.text).has(hash)) report(`app link "${entry}"`, `no anchor #${hash} in ${lang}`)
-    }
-  }
+try {
+  for (const [where, message] of appLinkProblems(options('--app-links'), pages)) report(where, message)
+} catch (e) {
+  fail(e.message)
 }
 
-// ---- 5. Build: every page must prerender ----
+// ---- 5. Build: every page must prerender and be in the search index ----
 
 if (flag('--build')) {
   const build = spawnSync('pnpm', ['generate'], { cwd: ROOT, shell: process.platform === 'win32', encoding: 'utf8', maxBuffer: 1 << 28 })
@@ -225,6 +164,13 @@ if (flag('--build')) {
       // Nitro writes either <route>.html or <route>/index.html.
       if (!existsSync(`${base}.html`) && !existsSync(join(base, 'index.html'))) report('pnpm generate', `no page was built for /${lang}/${route}`)
     }
+  }
+  try {
+    const index = JSON.parse(readFileSync(join(ROOT, '.output/public/docs-index.json'), 'utf8'))
+    const routes = Object.fromEntries(LANGS.map(lang => [lang, pages[lang].keys()]))
+    for (const problem of indexProblems(index, routes)) report('pnpm generate', problem)
+  } catch (e) {
+    report('pnpm generate', `cannot read docs-index.json: ${e.message}`)
   }
 }
 
