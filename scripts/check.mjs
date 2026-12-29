@@ -2,13 +2,13 @@
 // Checks that keep broken docs from reaching the live site. See README ("Checks").
 //
 //   node scripts/check.mjs                       content checks (fast, no build)
-//   node scripts/check.mjs --app-links FILE      also check the paths the app links to (JSON list or map)
+//   node scripts/check.mjs --app-links FILE      also check the paths a list links to (JSON list or map); may be repeated
 //   node scripts/check.mjs --build               also run `pnpm generate` and check what it prerendered
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { frontMatter, LANGS, routeOf, walk } from './content-pages.mjs'
+import { anchorsOf, appLinkProblems, frontMatter, LANGS, routeOf, walk } from './content-pages.mjs'
 import { indexProblems } from './docs-index.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
@@ -17,12 +17,12 @@ const PUBLIC = join(ROOT, 'public')
 
 const args = process.argv.slice(2)
 const flag = name => args.includes(name)
-const option = (name) => {
-  const i = args.indexOf(name)
-  if (i === -1) return undefined
+// Every value of an option that may be given more than once.
+const options = name => args.flatMap((arg, i) => {
+  if (arg !== name) return []
   if (!args[i + 1] || args[i + 1].startsWith('--')) fail(`${name} needs a value`)
-  return args[i + 1]
-}
+  return [args[i + 1]]
+})
 function fail(message) {
   console.error(message)
   process.exit(2)
@@ -84,19 +84,6 @@ for (const lang of LANGS) {
 
 // ---- 2. Links and images ----
 
-// Plain-text anchors the page defines: "[]{#id}" spans and explicit {#id} marks.
-function explicitAnchors(text) {
-  return new Set([...text.matchAll(/\{#([\w-]+)\}/g)].map(m => m[1]))
-}
-function slug(heading) {
-  return heading.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/g, '-')
-}
-function anchorsOf(text) {
-  const anchors = explicitAnchors(text)
-  for (const m of text.matchAll(/^#{1,6}\s+(.+?)\s*$/gm)) anchors.add(slug(m[1].replace(/[`*_]|\{#[\w-]+\}/g, '')))
-  return anchors
-}
-
 // Targets in markdown links/images, MDC props (to, href, src, image, icon-less) and front matter (to:, src:).
 const REFERENCE = /\]\(\s*<?([^)\s>]+)|\b(?:to|href|src|image)\s*[:=]\s*["']?(\/[^\s"')}]*)/g
 
@@ -152,26 +139,10 @@ for (const lang of LANGS) {
 
 // ---- 4. Paths the app links to ----
 
-const appLinks = option('--app-links')
-if (appLinks) {
-  let list
-  try {
-    list = JSON.parse(readFileSync(appLinks, 'utf8'))
-  } catch (e) {
-    fail(`cannot read ${appLinks}: ${e.message}`)
-  }
-  // The app's docs-links.json maps a page name to its path; a plain list of paths works too.
-  if (list && typeof list === 'object' && !Array.isArray(list)) list = Object.values(list)
-  if (!Array.isArray(list) || list.some(p => typeof p !== 'string')) fail(`${appLinks} must be a JSON list or map of paths`)
-  for (const entry of list) {
-    const [pathPart, hash] = entry.split('#')
-    const route = pathPart.replace(/^\/+|\/+$/g, '')
-    for (const lang of LANGS) {
-      const page = pages[lang].get(route)
-      if (!page) report(`app link "${entry}"`, `no page in ${lang}`)
-      else if (hash && !anchorsOf(page.text).has(hash)) report(`app link "${entry}"`, `no anchor #${hash} in ${lang}`)
-    }
-  }
+try {
+  for (const [where, message] of appLinkProblems(options('--app-links'), pages)) report(where, message)
+} catch (e) {
+  fail(e.message)
 }
 
 // ---- 5. Build: every page must prerender and be in the search index ----

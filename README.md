@@ -29,14 +29,21 @@ pnpm check --app-links path/to/docs-links.json      # also check the paths the a
 
 `--app-links` takes a JSON list of paths without the language prefix, for example
 `["warehouse/add-items", "business/add-point#apps"]`, or a map of names to such paths (the app's
-`docs-links.json`), and checks each one (and its anchor) in all three languages.
+`docs-links.json`), and checks each one (and its anchor) in all three languages. It may be given more than once.
+
+Two lists are contracts, so a page or anchor in either is not renamed or removed without changing the list too:
+
+- the app's `docs-links.json`;
+- the assistant's `screenaction/docs-links.json` in the backend repo: the pages it links when something is done on screen
+  only.
 
 CI runs `pnpm check --build` on every pull request, on hosted runners (free, this repo is public;
 `.github/workflows/checks.yaml`). It also downloads the app's
 list of docs links (`src/layers/base/app/docs-links.json` on `main` in `pointltd/partha-js`) and checks it, so a PR
 here cannot rename or remove a page the app links to. `partha-js` is private, so this needs the repository secret
 `PARTHA_JS_READ_TOKEN`: a fine-grained token with read-only **Contents** access to `pointltd/partha-js` only. Without
-the secret (for example on a PR from a fork) the step prints a warning and skips this one check. The other direction
+the secret (for example on a PR from a fork) the step prints a warning and skips this one check. CI does not read the
+assistant's list; only the release gate checks it. The other direction
 is checked in `partha-js`: its unit tests check every linked path against a checkout of this repo.
 
 ## Search index
@@ -59,6 +66,8 @@ Before a merge to `main`, run the local gate on the pull request head (a clean, 
 ```bash
 node scripts/gate.mjs            # or: pnpm gate
 ```
+
+The gate also checks the assistant's list, read from `../partha` (or `PARTHA_DIR`).
 
 It installs, runs `pnpm check --build --app-links` against the app's link list in `../partha-js`, the script tests and
 the Terraform format and validate checks. If all pass it posts a `local-gate` commit status on the pushed commit,
