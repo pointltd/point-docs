@@ -8,11 +8,11 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { frontMatter, LANGS, routeOf, walk } from './content-pages.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const CONTENT = join(ROOT, 'content')
 const PUBLIC = join(ROOT, 'public')
-const LANGS = ['en', 'ru', 'tg']
 
 const args = process.argv.slice(2)
 const flag = name => args.includes(name)
@@ -30,21 +30,6 @@ function fail(message) {
 const errors = []
 const report = (where, message) => errors.push(`${where}: ${message}`)
 
-function walk(dir) {
-  return readdirSync(dir).flatMap((name) => {
-    const path = join(dir, name)
-    return statSync(path).isDirectory() ? walk(path) : [path]
-  })
-}
-
-// "3.warehouse/1.add-items.md" -> "warehouse/add-items"; "x/index.md" -> "x"; "index.md" -> ""
-const stripOrder = segment => segment.replace(/^\d+\./, '')
-function routeOf(relPath) {
-  const parts = relPath.replace(/\.md$/, '').split('/').map(stripOrder)
-  if (parts.at(-1) === 'index') parts.pop()
-  return parts.join('/')
-}
-
 // ---- 1. Same files in every language ----
 
 const files = {} // lang -> Set of paths relative to content/<lang>
@@ -61,24 +46,6 @@ for (const lang of LANGS) {
 }
 
 // ---- 3. Front matter (and page index for the link check) ----
-
-function frontMatter(text) {
-  const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/)
-  if (!m) return null
-  const data = {}
-  let parent = null
-  for (const line of m[1].split(/\r?\n/)) {
-    const top = line.match(/^([A-Za-z_][\w-]*):\s*(.*)$/)
-    const nested = line.match(/^\s+([A-Za-z_][\w-]*):\s*(.*)$/)
-    if (top) {
-      parent = top[1]
-      data[parent] = top[2] === '' ? {} : top[2]
-    } else if (nested && parent && typeof data[parent] === 'object') {
-      data[parent][nested[1]] = nested[2]
-    }
-  }
-  return { data, body: text.slice(m[0].length) }
-}
 
 const pages = {} // lang -> Map route -> { file, anchors }
 for (const lang of LANGS) {
