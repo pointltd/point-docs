@@ -9,6 +9,7 @@ import { spawnSync } from 'node:child_process'
 import { join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { frontMatter, LANGS, routeOf, walk } from './content-pages.mjs'
+import { indexProblems } from './docs-index.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const CONTENT = join(ROOT, 'content')
@@ -173,7 +174,7 @@ if (appLinks) {
   }
 }
 
-// ---- 5. Build: every page must prerender ----
+// ---- 5. Build: every page must prerender and be in the search index ----
 
 if (flag('--build')) {
   const build = spawnSync('pnpm', ['generate'], { cwd: ROOT, shell: process.platform === 'win32', encoding: 'utf8', maxBuffer: 1 << 28 })
@@ -192,6 +193,13 @@ if (flag('--build')) {
       // Nitro writes either <route>.html or <route>/index.html.
       if (!existsSync(`${base}.html`) && !existsSync(join(base, 'index.html'))) report('pnpm generate', `no page was built for /${lang}/${route}`)
     }
+  }
+  try {
+    const index = JSON.parse(readFileSync(join(ROOT, '.output/public/docs-index.json'), 'utf8'))
+    const routes = Object.fromEntries(LANGS.map(lang => [lang, pages[lang].keys()]))
+    for (const problem of indexProblems(index, routes)) report('pnpm generate', problem)
+  } catch (e) {
+    report('pnpm generate', `cannot read docs-index.json: ${e.message}`)
   }
 }
 

@@ -23,7 +23,7 @@ It fails when:
 
 ```bash
 pnpm check                                          # content checks
-pnpm check --build                                  # also run pnpm generate and fail on routes that did not prerender
+pnpm check --build                                  # also run pnpm generate and check the built pages and index
 pnpm check --app-links path/to/docs-links.json      # also check the paths the app links to
 ```
 
@@ -38,6 +38,13 @@ here cannot rename or remove a page the app links to. `partha-js` is private, so
 `PARTHA_JS_READ_TOKEN`: a fine-grained token with read-only **Contents** access to `pointltd/partha-js` only. Without
 the secret (for example on a PR from a fork) the step prints a warning and skips this one check. The other direction
 is checked in `partha-js`: its unit tests check every linked path against a checkout of this repo.
+
+## Search index
+
+`pnpm generate` also writes `.output/public/docs-index.json`, the plain text of every page in all three languages, which
+the site serves as `/docs-index.json` (`scripts/docs-index.mjs`). The docs search of the Partha assistant reads it, so a
+docs release reaches that search with no other step. A change of the file's shape needs a new `version` and a backend
+that reads both the old and the new one.
 
 ## Deployment
 
