@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { after, describe, it } from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { appLinkProblems } from './content-pages.mjs'
 import { buildIndex, indexProblems, MAX_BYTES, pageOf, plainText, serialize } from './docs-index.mjs'
 
 const temps = []
@@ -172,5 +175,41 @@ describe('the index', () => {
 
   it('is refused when its version is not 1', () => {
     assert.deepEqual(indexProblems({ version: 2, pages: [] }, { en: [] }), ['docs-index.json has version 2, not 1'])
+  })
+})
+
+describe('link lists', () => {
+  const pages = Object.fromEntries(['en', 'ru', 'tg'].map(lang => [lang, new Map([['team/invite', { text: '[]{#pin}\n## Set a PIN\n' }]])]))
+  const lists = files => Object.keys(files).map(name => join(content(files), name))
+
+  it('checks every list and names the file of a missing page', () => {
+    const [first, second] = lists({ 'a.json': '{"invite": "team/invite"}', 'b.json': '["team/gone"]' })
+    const problems = appLinkProblems([first, second], pages)
+    assert.deepEqual(problems.map(([where]) => where), Array(3).fill(`app link "team/gone" in ${second}`))
+    assert.deepEqual(problems.map(([, message]) => message), ['no page in en', 'no page in ru', 'no page in tg'])
+  })
+
+  it('checks one list with its anchors', () => {
+    const [good, bad] = lists({ 'good.json': '{"pin": "team/invite#pin", "heading": "team/invite#set-a-pin"}', 'bad.json': '["team/invite#no"]' })
+    assert.deepEqual(appLinkProblems([good], pages), [])
+    assert.equal(appLinkProblems([bad], pages)[0][1], 'no anchor #no in en')
+  })
+
+  it('fails on a list it cannot read or understand', () => {
+    const [good, wrong] = lists({ 'good.json': '[]', 'wrong.json': '{"a": 1}' })
+    assert.throws(() => appLinkProblems([good, `${good}.gone`], pages), /cannot read .*good\.json\.gone/)
+    assert.throws(() => appLinkProblems([wrong], pages), /must be a JSON list or map of paths/)
+  })
+
+  it('is what the check command runs, once for each --app-links', () => {
+    const [first, second] = lists({ 'a.json': '["no/such-page"]', 'b.json': '["nor/this-one"]' })
+    const check = (...args) => spawnSync(process.execPath, [fileURLToPath(new URL('check.mjs', import.meta.url)), ...args], { encoding: 'utf8' })
+    const both = check('--app-links', first, '--app-links', second)
+    assert.equal(both.status, 1)
+    assert.ok(both.stderr.includes(`app link "no/such-page" in ${first}`))
+    assert.ok(both.stderr.includes(`app link "nor/this-one" in ${second}`))
+    const gone = check('--app-links', first, '--app-links', `${second}.gone`)
+    assert.equal(gone.status, 2)
+    assert.match(gone.stderr, /cannot read/)
   })
 })
