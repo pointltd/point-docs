@@ -46,6 +46,7 @@ The assistant answers questions about your business. Ask in your own words.
 - You can type a name in Cyrillic or Latin letters: "kola" finds "Кола". A typing mistake is not corrected.
 - When a name fits several things, the assistant asks which one you mean.
 - In the totals of a list of sales, what was sold on debt has a figure of its own. A repayment made later does not change it.
+- For one receipt, the cost of the goods and what you earned are what is left after refunds.
 - A "how do I" answer comes from these help pages. The search matches words, not meaning: if it finds nothing, ask with the words you see on the screen.
 - If you ask very many questions very fast, you have to wait a minute.
 
