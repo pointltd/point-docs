@@ -45,7 +45,7 @@ The assistant answers questions about your business. Ask in your own words.
 - If you name no period, a sales or money report answers for today, in the time zone of the point, and says which period it used.
 - You can type a name in Cyrillic or Latin letters: "kola" finds "Кола". A typing mistake is not corrected.
 - When a name fits several things, the assistant asks which one you mean.
-- In the totals of a list of sales, a sale on debt is counted with card payments.
+- In the totals of a list of sales, what was sold on debt has a figure of its own. A repayment made later does not change it.
 - A "how do I" answer comes from these help pages. The search matches words, not meaning: if it finds nothing, ask with the words you see on the screen.
 - If you ask very many questions very fast, you have to wait a minute.
 
