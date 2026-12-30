@@ -124,4 +124,13 @@ Everything you do at the till, in the order of a working day.
   ---
   Pay a cash refund of an online order out of the drawer.
   ::
+
+  ::card
+  ---
+  icon: i-lucide-sliders-horizontal
+  title: Till settings
+  to: /en/cashier/till-settings
+  ---
+  Set the discount limit and the lock time of the till.
+  ::
 ::

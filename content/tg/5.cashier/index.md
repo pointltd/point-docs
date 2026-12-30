@@ -124,4 +124,13 @@ navigation:
   ---
   Пули нақди баргардонидани фармоиши онлайнро аз қуттӣ диҳед.
   ::
+
+  ::card
+  ---
+  icon: i-lucide-sliders-horizontal
+  title: Танзимоти касса
+  to: /tg/cashier/till-settings
+  ---
+  Ҳадди тахфиф ва вақти қулфи кассаро муайян кунед.
+  ::
 ::
