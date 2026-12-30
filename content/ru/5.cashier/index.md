@@ -124,4 +124,13 @@ navigation:
   ---
   Выплатите наличный возврат онлайн-заказа из кассы.
   ::
+
+  ::card
+  ---
+  icon: i-lucide-sliders-horizontal
+  title: Настройки кассы
+  to: /ru/cashier/till-settings
+  ---
+  Задайте лимит скидки и время блокировки кассы.
+  ::
 ::
