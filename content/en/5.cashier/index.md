@@ -12,7 +12,7 @@ Everything you do at the till, in the order of a working day.
 Open your :term[point]{id="point"}, then **Cash desk**, then **Overview**. You see what your access allows.
 
 - **Start selling** opens the selling screen, if you may sell.
-- **Open shifts**: with the access **See every cashier's shift** you see all open shifts, with **Close shift** and **Cash in and out**. Without it you see your own shift, or **You have no open shift.**
+- **Open shifts**: with the access **See every cashier's shift** you see all open shifts, with **Close shift** and **Cash in and out**. Without it you see your own shift, or **You have no open shift in the browser. A shift on the Windows till is not shown here.**
 - **Sales today**: the money taken today and the number of receipts. Press **Open sales** for the list.
 - **Things to do**: sales from the tills that need a look. See [Check problem sales](/en/cashier/problem-sales).
 - Links to **Sales** and to the **Cash report**.
