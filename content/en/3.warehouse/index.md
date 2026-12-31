@@ -17,6 +17,8 @@ Open your :term[point]{id="point"}, then **Warehouse**, then **Overview**.
 
 You see only the lines and buttons your access allows.
 
+::screenshot{src="warehouse/home-1" alt="The Warehouse page of a point with Things to do, the buttons for new documents and the stock value"}
+
 ::card-group
   ::card
   ---
