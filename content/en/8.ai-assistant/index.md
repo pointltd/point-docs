@@ -50,8 +50,6 @@ The assistant answers questions about your business. Ask in your own words. It c
 - A "how do I" answer comes from these help pages. The search matches words, not meaning: if it finds nothing, ask with the words you see on the screen.
 - If you ask very many questions very fast, you have to wait a minute.
 
-[]{#what-it-can-change}
-
 ## What it can change
 
 It can change things only if you connected the app with **Read and write**. See [how to switch from read only](/en/ai-assistant/connect-claude#read-and-write).
@@ -65,8 +63,6 @@ It can change things only if you connected the app with **Read and write**. See 
 | Stock counts: create, start, enter quantities, send for check, check differences, update the stock, cancel, undo | "Start a stock count at Centre." |
 | Delete and bring back products, categories, suppliers, drafts and stock counts that are not started | "Delete the draft receipt you just made." |
 
-[]{#safe-by-design}
-
 ## Safe by design
 
 - The app can do only what you can do in Partha. Each step needs the same access as on screen, at that :term[point]{id="point"}.
@@ -76,8 +72,6 @@ It can change things only if you connected the app with **Read and write**. See 
 - If the same new record is asked for again within 5 minutes, Partha refuses it and shows the first one. If you really want a second one, say so.
 - If someone changed a record after the assistant read it, the change is refused. The assistant has to read the record again.
 - If Partha cannot tell whether something was saved, the assistant says so. Look on screen before you do it again.
-
-[]{#limits}
 
 ## Limits
 
