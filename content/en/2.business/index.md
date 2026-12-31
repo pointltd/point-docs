@@ -19,7 +19,7 @@ Open **Business**, then **Overview**. The page shows today and what waits for yo
 - **Things to do**: what waits at your points, for example sales from the tills that need a look, new online orders, goods on the way, documents you have not finished, overdue debts and products running low. Press **Open** next to a line. When nothing waits, it says **All done**.
 - **Debts**: what customers owe you, what is overdue, what you owe customers and suppliers. It appears once there are debts to show or selling on debt is on.
 
-Your points are on the **Points** page. A business with no point yet shows **Your business is ready** here.
+Your points are on the **Points** page, which opens from **Settings**. A business with no point yet shows **Your business is ready** here.
 
 ::card-group
   ::card
