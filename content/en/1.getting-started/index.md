@@ -52,4 +52,13 @@ Start here if Partha is new to you. Follow the guided path to your first sale, o
   ---
   Follow these pages in order to receive, move and check goods.
   ::
+
+  ::card
+  ---
+  icon: i-lucide-search
+  title: Find anything with search
+  to: /en/help/search
+  ---
+  Find a page, a product, a customer, an order, a receipt, a document or a supplier from any page.
+  ::
 ::

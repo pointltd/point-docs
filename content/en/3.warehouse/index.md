@@ -7,6 +7,18 @@ navigation:
 
 Everything about your goods, from the day they arrive to the day they leave.
 
+## The Warehouse page
+
+Open your :term[point]{id="point"}, then **Warehouse**, then **Overview**.
+
+- **Things to do** lists what waits for you: goods on the way, deliveries not added to stock, write-offs not finished, transfers not sent, stock counts not started or in progress, and products that are running low. Press **Open** next to a line. When nothing waits, it says **All done**.
+- The buttons **Receive delivery**, **Move goods**, **Take out goods** and **New count** start a new document. **Move goods** is there only when you have two points or more.
+- **Stock value** shows what your goods cost you in all. Press **Open stock value** for each product.
+
+You see only the lines and buttons your access allows.
+
+::screenshot{src="warehouse/home-1" alt="The Warehouse page of a point with Things to do, the buttons for new documents and the stock value"}
+
 ::card-group
   ::card
   ---
@@ -59,7 +71,7 @@ Everything about your goods, from the day they arrive to the day they leave.
   title: Move goods between points
   to: /en/warehouse/move-goods
   ---
-  Send goods from one point to another, and accept them when they arrive.
+  Send goods from one point to another, and add them to stock when they arrive.
   ::
 
   ::card

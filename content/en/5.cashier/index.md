@@ -7,6 +7,17 @@ navigation:
 
 Everything you do at the till, in the order of a working day.
 
+## The Cash desk page
+
+Open your :term[point]{id="point"}, then **Cash desk**, then **Overview**. You see what your access allows.
+
+- **Start selling** opens the selling screen, if you may sell.
+- **Open shifts**: with the access **See every cashier's shift** you see all open shifts, with **Close shift** and **Cash in and out**. Without it you see your own shift, or **You have no open shift in the browser. A shift on the Windows till is not shown here.**
+- **Sales today**: the money taken today and the number of receipts. Press **Open sales** for the list.
+- **Things to do**: sales from the tills that need a look. See [Check problem sales](/en/cashier/problem-sales).
+- Links to **Sales** and to the **Cash report**.
+- **My till PIN**: a closed row at the bottom, for people who may sell. Open it to set or change your PIN of 4 to 8 digits: type **New PIN** and **New PIN again**, then press **Save PIN**. If you already have a PIN, type **Current PIN** too.
+
 ::card-group
   ::card
   ---

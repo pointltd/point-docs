@@ -5,7 +5,7 @@ navigation:
   icon: i-lucide-store
 ---
 
-Customers can order from your business online. Before that, decide where you deliver, how much it costs, how long it takes and which of your points ship the orders. Before you sell online, choose how your fiscal receipts are handled: through Partha, or outside Partha by your business itself. See [Choose how fiscal receipts are handled](/en/online-shop/fiscal-register#fiscal-choice).
+Customers can order from your business online, on your own website or app. Before that, decide where you deliver, how much it costs, how long it takes and which of your points ship the orders. Before you sell online, choose how your fiscal receipts are handled: through Partha, or outside Partha by your business itself. See [Choose how fiscal receipts are handled](/en/online-shop/fiscal-register#fiscal-choice).
 
 **Online shop** is its own app in the menu. The daily pages come first: **Overview**, **Orders**, **Payments**, **Reports** and **Courier cash**. Under them are **Shop setup** (tabs **Delivery**, **Payment methods** and **Order rules**) and **For developers** (tabs **API keys** and **Webhooks**). You see only what your access allows.
 
@@ -13,6 +13,45 @@ Customers can order from your business online. Before that, decide where you del
 ::
 
 **Customers** is in the **Business** menu, also when you do not sell online.
+
+## What you need first
+
+Partha does not make your website. You need your own website or app that sends orders to Partha, and a developer to connect it. Until the shop takes orders, the **Overview** page says this at the top.
+
+[]{#setup}
+
+## Set up the shop with the checklist
+
+Open **Online shop**, then **Overview**. Under **Set up the online shop** are eight steps, with the number already done. If your business has several points, choose one in **Point**. Press a step to see what it needs, then press **Set up** to open its page. On a done step, **Change** opens it again. A step you may not do says **Ask the business owner.**
+
+| Step | What it is |
+|------|------------|
+| **Online orders on** | The point takes online orders. |
+| **Working hours** | The hours the point is open. |
+| **Delivery or pickup** | A delivery zone with an option, or pickup at the point. |
+| **Payment** | A payment method. |
+| **Alert email** | An email that gets new orders. |
+| **Team member for orders** | Someone who may manage orders at the point. The owner counts. |
+| **Receipt register** | How fiscal receipts are handled. Test keys do not need it. |
+| **Connect your website** | Your developer connects your website or app. |
+
+**Delivery or pickup**, **Payment** and **Connect your website** are for the whole business, so once done they are ticked at every point.
+
+::screenshot{src="online-shop/sell-online-from-a-point-3" alt="The online shop Overview with the setup checklist: eight steps, some done, and the next one open with the Set up button"}
+
+### Back to setup
+
+A page you open from the checklist says **Online shop setup, step … of 8** and has **Back to setup**. When your save completes the step, Partha takes you back to the checklist by itself and opens the next step.
+
+### Connect your website
+
+Open the step **Connect your website** and press **Copy for your developer**. It copies a short message with the link to the [guide for developers](/en/developers/first-test-order). The message never holds a key or anything about your business. Make a test key on the [API keys](/en/online-shop/api-keys) page and give it to your developer separately. The step is ticked when the first test order arrives.
+
+### When the shop takes orders
+
+Once a point is ready for live orders, or a live order has arrived, **Overview** shows how many orders wait, at all your points: **New**, **To pack**, **Ready** and **Needs attention**. Press a number to open that tab of [Orders](/en/online-shop/orders). You need the access to see orders.
+
+**Already selling:** names the points that are ready. When every point is ready, the checklist is hidden: press **Setup checklist** to open it again.
 
 ::card-group
   ::card
