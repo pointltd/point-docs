@@ -1,14 +1,14 @@
 ---
 title: AI assistant
-description: "Connect an AI app to Partha and ask about your business."
+description: "Connect an AI app to Partha, ask about your business and do warehouse work."
 navigation:
   icon: i-lucide-sparkles
 ---
 
-You can connect an AI app to Partha and then ask about your business in a chat. The app sees one business, with your own rights and never more.
+You can connect an AI app to Partha and then ask about your business in a chat, and have it do warehouse work for you. The app works with one business, with your own rights and never more.
 
 ::note
-Any account can connect an AI app with **Read only**: the app looks things up and cannot change anything. **Read and write** is not open yet for all accounts.
+When you connect an app, you choose **Read only** or **Read and write**. **Read only** is chosen at first: the app looks things up and cannot change anything. With **Read and write** it can also [change things in your warehouse](#what-it-can-change).
 ::
 
 ::warning
@@ -17,7 +17,7 @@ Any account can connect an AI app with **Read only**: the app looks things up an
 
 ## What it can do today
 
-The assistant answers questions about your business. Ask in your own words.
+The assistant answers questions about your business. Ask in your own words. It can do this with both kinds of access.
 
 | What you can ask about | Example question |
 | --- | --- |
@@ -50,9 +50,52 @@ The assistant answers questions about your business. Ask in your own words.
 - A "how do I" answer comes from these help pages. The search matches words, not meaning: if it finds nothing, ask with the words you see on the screen.
 - If you ask very many questions very fast, you have to wait a minute.
 
+## What it can change
+
+It can change things only if you connected the app with **Read and write**. See [how to switch from read only](/en/ai-assistant/connect-claude#read-and-write).
+
+| What it can change | Example request |
+| --- | --- |
+| **Products**, **Categories** and **Suppliers**: add and change | "Add the product Cola 1 l." |
+| Goods receipts: start, change, add the goods to stock, undo | "Start a receipt from Sharq: 24 cola at 5.00 each." |
+| Transfers between points: start, change, send, accept, undo | "Move 10 cola from Centre to Market." |
+| Write-offs: start, change, take the goods out of stock, undo | "Write off 2 broken bottles of cola." |
+| Stock counts: create, start, enter quantities, send for check, check differences, update the stock, cancel, undo | "Start a stock count at Centre." |
+| Delete and bring back products, categories, suppliers, drafts and stock counts that are not started | "Delete the draft receipt you just made." |
+
+## Safe by design
+
+- The app can do only what you can do in Partha. Each step needs the same access as on screen, at that :term[point]{id="point"}.
+- Whether the AI app asks you before it changes something depends on how you set it in that app. Partha does not ask you again.
+- Ask to see it first: "Show me what you will save." Nothing is saved until the change itself is sent.
+- If the app sends the same change again, for example after the connection broke, Partha does not save it twice.
+- If the same new record is asked for again within 5 minutes, Partha refuses it and shows the first one. If you really want a second one, say so.
+- If someone changed a record after the assistant read it, the change is refused. The assistant has to read the record again.
+- If Partha cannot tell whether something was saved, the assistant says so. Look on screen before you do it again.
+
+## Limits
+
+- Each connected app can make at most 120 changes an hour. One step counts as one change, even with many lines in it.
+- In one step: at most 100 new products, 200 lines of a document or 100 counted rows. A longer list goes in more steps.
+- Several new products in one step are saved all together or not at all. If one is wrong, the answer says which one.
+- The app cannot finish a document (add goods to stock, send, accept or write off) or undo it when it is over a certain amount, or has more than 10,000 on one line (pieces, kilograms and so on). A new document like that is saved as a draft, and you finish it on screen. The same goes for a large stock count.
+- The amount is set for each currency. Ask the assistant what the limit of your business is. In a currency with no limit, the app cannot post or undo documents at all: do that on screen.
+
+[]{#undo}
+
+## Undo a change
+
+- A finished document (goods added to stock, sent or written off) cannot be edited. Ask the assistant to undo it, or undo it on screen. The same rules apply as on screen. Undoing is final: record a new document if you still need it.
+- Ask the assistant to bring back what it deleted. Do it in the same chat, while the assistant still knows which record you mean.
+- A change to a product, category or supplier is undone by changing it back.
+- Every change made through an app is in the [Activity log](/en/team/activity-log#filters). Choose **Made through** to see only those.
+- To stop an app from changing anything at once, see [Connected apps](/en/ai-assistant/connected-apps).
+
 ## What it cannot do yet
 
-- Change anything: it cannot add, edit or remove.
+- Change prices, settings, payments or sales.
+- Fill in some fields: packing, storage places, batch numbers, the tax category of a line, expiry dates on transfer and write-off lines, translations of categories, the note of the point that accepts a transfer, and the batch and expiry date of extra goods found in a count. Fill these in on screen.
+- Put the same product with the same expiry date twice on one goods receipt, even at two prices.
 - Tell you who owes you money, or look up a customer. A customer's name can still appear on a sale or a problem sale.
 - Answer about your online shop or your promotions. A notification or reserved stock can still mention an online order.
 - Do what is done on a screen only, such as inviting a person, changing what someone may do, changing your PIN or adding a till. Ask anyway: the assistant says where to do it and gives the link.
