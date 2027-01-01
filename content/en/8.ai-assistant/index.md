@@ -66,12 +66,30 @@ It can change things only if you connected the app with **Read and write**. See 
 ## Safe by design
 
 - The app can do only what you can do in Partha. Each step needs the same access as on screen, at that :term[point]{id="point"}.
-- Whether the AI app asks you before it changes something depends on how you set it in that app. Partha does not ask you again.
+- Finishing a document, updating the stock from a count, undoing and deleting are always shown first. Partha works out a preview of what will happen and gives it to the assistant. The change is accepted only for exactly what was shown, once, and within 10 minutes. If something changed in the meantime, the assistant has to show it again.
+- A preview is not a question to you. Whether you are asked before a change depends on the AI app, see [Approvals in your AI app](#approvals).
 - Ask to see it first: "Show me what you will save." Nothing is saved until the change itself is sent.
 - If the app sends the same change again, for example after the connection broke, Partha does not save it twice.
 - If the same new record is asked for again within 5 minutes, Partha refuses it and shows the first one. If you really want a second one, say so.
 - If someone changed a record after the assistant read it, the change is refused. The assistant has to read the record again.
 - If Partha cannot tell whether something was saved, the assistant says so. Look on screen before you do it again.
+
+[]{#approvals}
+
+## Approvals in your AI app
+
+Your AI app has its own settings for when it asks you before it uses Partha. They are called approvals. The names of the actions are in English, as the app shows them.
+
+| Action in the app | What it does | What to choose |
+| --- | --- | --- |
+| **Find a tool** | Looks for the right action. It changes nothing. | Always allow |
+| **Run a reading tool** | Only looks things up. It changes nothing. | Always allow |
+| **Run a changing tool** | Makes and changes drafts, products and suppliers. | Your choice |
+| **Run a posting or deleting tool** | Finishes documents, updates the stock, undoes and deletes. | Ask every time |
+| **Post a document** | Finishes a receipt, transfer or write-off. | Ask every time |
+
+- If you allow **Run a changing tool**, you allow every change of that kind, not only one.
+- Some actions are listed on their own, such as **Add products**. Set each one the same way: always allow what only looks things up, decide yourself about changes.
 
 ## Limits
 
