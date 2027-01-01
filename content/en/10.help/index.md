@@ -43,4 +43,13 @@ Stuck? Look here first.
   ---
   What you can do in Partha, and what changed, newest first.
   ::
+
+  ::card
+  ---
+  icon: i-lucide-search
+  title: Find anything with search
+  to: /en/help/search
+  ---
+  Find a page, a product, a customer, an order, a receipt, a document or a supplier from any page.
+  ::
 ::

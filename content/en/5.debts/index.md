@@ -31,7 +31,7 @@ If you have only one of the two accesses, you see only that side, without tabs.
 You can also reach your debts to suppliers from:
 
 - the **You owe suppliers** card on the home page of the business;
-- the line **Overdue supplier debts** under **Needs your attention** on the home page of a :term[point]{id="point"}: press **Open**;
+- the line **Overdue supplier debts** under **Things to do** on the home page of a :term[point]{id="point"}: press **Open**;
 - the **Suppliers** page in **Warehouse**: press **Open supplier debts**.
 
 ::screenshot{src="debts/debts-1" alt="The Debts page with the tabs Customers owe you and You owe suppliers, and the list of debtors"}

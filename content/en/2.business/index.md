@@ -9,6 +9,18 @@ Everything about the business itself: creating it, adding points, VAT, your prof
 
 In the menu, **Business** holds what belongs to the whole business. Its items are **Overview**, **Products**, **Prices**, **Customers**, **Debts**, **Reports**, **Team** and **Settings**. **Points**, **Plan** and **Activity log** open from **Settings**. You see only the items you may use.
 
+[]{#home}
+
+## The home page of your business
+
+Open **Business**, then **Overview**. The page shows today and what waits for you. You see only the parts your access allows.
+
+- **Sales today**: the money taken today and the number of receipts. With two or more points there is also a line for each point, with its sales and whether a shift is open. Each point counts its own day, in its own time zone. If you may see the sales of some points only, the block says **Sales today at your points**.
+- **Things to do**: what waits at your points, for example sales from the tills that need a look, new online orders, goods on the way, documents you have not finished, overdue debts and products running low. Press **Open** next to a line. When nothing waits, it says **All done**.
+- **Debts**: what customers owe you, what is overdue, what you owe customers and suppliers. It appears once there are debts to show or selling on debt is on.
+
+Your points are on the **Points** page, which opens from **Settings**. A business with no point yet shows **Your business is ready** here.
+
 ::card-group
   ::card
   ---
