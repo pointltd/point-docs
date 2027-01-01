@@ -140,9 +140,9 @@ export const glossary: Record<string, Record<GlossaryLang, string>> = {
     tg: 'Тахфифе, ки соҳиб пешакӣ тайёр кардааст; кассир онро аз рӯи номаш интихоб мекунад.',
   },
   'never-discounted': {
-    en: 'A product marked this way never gets a discount of any kind.',
-    ru: 'Товар с этой отметкой никогда не получает никакой скидки.',
-    tg: 'Моле, ки ин қайд дорад, ҳеҷ гоҳ ягон тахфиф намегирад.',
+    en: 'A product marked this way, itself or through its category, never gets a discount of any kind.',
+    ru: 'Товар с этой отметкой, своей или от категории, никогда не получает никакой скидки.',
+    tg: 'Моле, ки ин қайдро дорад, аз худ ё аз тоифааш, ҳеҷ гоҳ ягон тахфиф намегирад.',
   },
 }
 
