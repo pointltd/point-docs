@@ -32,7 +32,16 @@ Decide who can do what in your business.
   title: Change what a colleague can do
   to: /en/team/change-access
   ---
-  Change a colleague's access, give them a PIN for the till, or stop their access.
+  Find a staff member, change their access or details, and give them a code for the till.
+  ::
+
+  ::card
+  ---
+  icon: i-lucide-user-minus
+  title: Remove someone from your team
+  to: /en/team/remove-staff
+  ---
+  Take away a person's access when they stop working for you.
   ::
 
   ::card
